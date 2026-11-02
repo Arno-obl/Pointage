@@ -237,7 +237,7 @@ body{background:var(--bg)}
 .pill.on{background:var(--in-soft);color:var(--in)}
 .pill.warn,.pill.pause{background:var(--out-soft);color:#8E1F4F;border-color:#E9A6C5}
 .empty strong{font-family:var(--display);text-transform:none;color:var(--ink)}
-dialog{border-radius:18px;overflow:hidden}
+dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .dtitle{position:relative}
 .dtitle::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--grad)}
 .dtitle h3{text-transform:none;letter-spacing:-.01em}
@@ -421,7 +421,7 @@ dialog{border-radius:18px;overflow:hidden}
         <div class="fixrow"><label class="btn fbtn">Choisir une image<input type="file" accept="image/png,image/jpeg,image/webp" class="fileov" data-logo="client" aria-label="Logo client"></label><button class="btn danger" type="button" data-logodel="client">Retirer</button></div>
       </div>
     </div>
-    <div class="s" style="color:var(--muted);font-size:13px">Version de l'appli : <b>v16 · 14 octobre 2026</b></div>
+    <div class="s" style="color:var(--muted);font-size:13px">Version de l'appli : <b>v17 · 2 novembre 2026</b></div>
   </form>
 </dialog>
 
