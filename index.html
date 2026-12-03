@@ -184,6 +184,34 @@ label.f input:focus{border-color:var(--accent);outline:none}
 .lprev img{max-width:100%;max-height:72px;object-fit:contain}
 @media (max-width:480px){.logoslots{grid-template-columns:1fr}}
 
+/* Titres : CACES, autorisations de conduite, habilitations, AIPR */
+.titres{display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:10px}
+.titres .th{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.titres .th b{font-size:15px}
+.tlist{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{font-size:13px;line-height:1.25;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;color:var(--ink)}
+.tchip.ok{border-color:var(--in)}
+.tchip.soon{border-color:#E3A008;background:#FFF6DB}
+.tchip.exp{border-color:var(--out);background:var(--out-soft);color:#8E1F4F}
+.tchip.none{color:var(--muted);font-weight:500}
+.pill.soon{background:#FFF6DB;color:var(--ink);border:1px solid #E3A008}
+.tchip.noauto{border-color:#E8833A;background:#FDEBDD}
+.pill.noauto{background:#FDEBDD;color:var(--ink);border:1px solid #E8833A}
+.autot{border:2px solid var(--in);background:var(--in-soft);color:var(--ink);border-radius:999px;padding:6px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+.autot.off{border-color:#E8833A;background:#FDEBDD}
+.tsec{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel)}
+.tsec h4{margin:0;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)}
+.tsec .hint2{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chipb{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:700;min-height:44px}
+.chipb[aria-pressed="true"]{border-color:var(--in);background:var(--in-soft)}
+.trow{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.trow label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
+.trow input[type=date]{font:600 16px var(--mono);padding:9px 10px;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);min-height:46px}
+.tadded{display:grid;gap:6px}
+.tadded .it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--bg)}
+.tadded .it .x2{border:0;background:transparent;font-size:22px;line-height:1;color:var(--muted);padding:4px 8px}
+
 /* Envoi du soir */
 .evening{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:2px solid var(--accent);background:var(--panel);border-radius:10px;padding:10px 14px}
 .evening b{display:block;font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.03em}
@@ -255,6 +283,50 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
 .retchip{border-color:var(--in);background:var(--in-soft);border-radius:12px}
 .banner{border-radius:12px}
 .toast{background:var(--navy);border-radius:12px}
+
+/* ===== Test HSE : espace conducteur ===== */
+.dlg.scroll{max-height:calc(100dvh - 24px);overflow:auto}
+.note{font-size:13px;color:var(--muted)}
+.pinrow input{font:700 30px var(--mono);letter-spacing:.5em;text-align:center;padding:12px;border:2px solid var(--line);border-radius:12px;width:100%;color:var(--ink);background:var(--panel)}
+.hkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.hk{background:var(--bg);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.hk b{font-family:var(--mono);font-size:22px;color:var(--navy)}
+.hk span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.hk.warn{background:var(--out-soft)} .hk.warn b{color:#8E1F4F}
+@media (max-width:520px){.hkpis{grid-template-columns:1fr 1fr}}
+.hgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.flux4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hbig.evt{background:linear-gradient(135deg,#E5307E,#8E1F74)}
+.ecats{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.ecat{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:12px;font-weight:700;text-align:left;min-height:56px}
+.ecat[aria-pressed="true"]{border-color:var(--out);background:var(--out-soft)}
+.ecat small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+@media (max-width:420px){.hgo{grid-template-columns:1fr}}
+.hbig{border:0;border-radius:16px;padding:16px;text-align:left;display:grid;gap:4px;color:#fff;font-weight:800;font-size:21px;min-height:88px;box-shadow:0 6px 18px rgba(3,58,110,.12)}
+.hbig small{font-weight:500;font-size:13px;opacity:.92}
+.hbig.qh{background:linear-gradient(135deg,#0E86BB,#22AEDB)}
+.hbig.lev{background:linear-gradient(135deg,#3FB8C4,#1E8A7C)}
+.hsec{display:grid;gap:6px}
+.hsec>b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hitem{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);text-align:left;width:100%}
+.hitem .who{flex:1;min-width:0}
+.hitem.pend{border-color:#E9A6C5;background:var(--out-soft)}
+.hnone{color:var(--muted);font-size:14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ql{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.seg .ql{margin-right:4px}
+.segb{border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:700}
+.segb[aria-pressed="true"]{border-color:var(--in);background:var(--in-soft)}
+.qhp{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.qhp .tog img{height:30px;max-width:70px;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:4px;object-fit:contain}
+.qhp .tog small{color:var(--muted);font-weight:500}
+.qchips.open{max-height:none}
+.qchip[aria-pressed="true"]{border-color:var(--in);background:var(--in-soft);color:var(--ink)}
+.qchip.dd{border-color:#E9A6C5}
+.qchip.dd[aria-pressed="true"]{border-color:var(--out);background:var(--out-soft)}
+.devs{display:grid;gap:8px}
+.dtitle.env{background:linear-gradient(135deg,#3FB8C4,#1E8A7C);color:#fff}
+.go.env{background:linear-gradient(135deg,#3FB8C4,#1E8A7C);color:#fff}
 </style>
 </head>
 <body>
@@ -337,6 +409,10 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
         <button class="tog" type="button" id="accTog" aria-pressed="false"><span class="box">✓</span><span>Accueil sécurité fait</span></button>
         <button class="tog" type="button" id="cardTog" aria-pressed="false"><span class="box">✓</span><span>Carte BTP vérifiée</span></button>
       </div>
+      <div class="titres" id="titBox" hidden>
+        <div class="th"><b>Conduite d’engins, habilitations, AIPR</b><button class="btn" type="button" id="titOpen">Saisir</button></div>
+        <div class="tlist" id="titList"></div>
+      </div>
     </div>
     <div class="sigbox">
       <div class="sighead"><span>Signature</span><button class="btn" type="button" data-clear="padIn">Effacer</button></div>
@@ -367,10 +443,11 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
         <div class="accrow"><button class="tempbtn" type="button" data-motif="Pause déjeuner">Pause déjeuner</button><button class="tempbtn" type="button" data-motif="Fournitures / dépôt">Fournitures / dépôt</button></div>
         <span class="ql" style="margin-top:6px">Ou départ définitif — signature</span>
       </div>
-      <div class="sigbox" style="margin-top:12px">
+      <div class="sigbox" id="outSigBox" style="margin-top:12px">
         <div class="sighead"><span>Signature de départ</span><button class="btn" type="button" data-clear="padOut">Effacer</button></div>
         <div class="pad" id="padOut"><canvas></canvas><div class="hint">Signer ici avec le doigt</div></div>
       </div>
+      <button class="tog" type="button" id="outMgr" aria-pressed="false" style="margin-top:10px"><span class="box">✓</span><span>Sortie faite par le responsable de site (sans émargement)</span></button>
     </div>
     <div class="msg" id="outMsg"></div>
     <button class="go out" id="goOut" type="submit" disabled>Valider le départ</button>
@@ -382,6 +459,11 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
 <dialog id="dlgLogos" aria-labelledby="tLogos">
   <form class="dlg" method="dialog">
     <div class="dtitle neutral"><h3 id="tLogos">Réglages</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="rsec">
+      <b>Espace conducteur</b>
+      <div class="s" style="color:var(--muted)">Quarts d'heure sécu, levées de bennes, pesées et BSD. Protégé par un code.</div>
+      <div class="fixrow"><button class="btn primary" id="hseOpen" type="button">🔒 Ouvrir l'espace conducteur</button></div>
+    </div>
     <div class="rsec">
       <b>Envoyer</b>
       <div class="pickrow"><label for="selDay">Jour</label><input type="date" id="selDay"><button class="btn primary" id="sendDay" type="button">Envoyer la journée</button></div>
@@ -421,7 +503,130 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
         <div class="fixrow"><label class="btn fbtn">Choisir une image<input type="file" accept="image/png,image/jpeg,image/webp" class="fileov" data-logo="client" aria-label="Logo client"></label><button class="btn danger" type="button" data-logodel="client">Retirer</button></div>
       </div>
     </div>
-    <div class="s" style="color:var(--muted);font-size:13px">Version de l'appli : <b>v17 · 2 novembre 2026</b></div>
+    <div class="s" style="color:var(--muted);font-size:13px">Version de l'appli : <b>v18 · 2 décembre 2026</b></div>
+  </form>
+</dialog>
+
+<!-- ===== Espace conducteur ===== -->
+<dialog id="dlgPin" aria-labelledby="tPin">
+  <form class="dlg" id="formPin" method="dialog">
+    <div class="dtitle neutral"><h3 id="tPin">Espace conducteur</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="note">Réservé au conducteur de travaux / responsable de site. Saisis le code à 4 chiffres.</div>
+    <div class="pinrow"><input id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Code conducteur"></div>
+    <div class="msg" id="pinMsg"></div>
+    <button class="go in" type="submit">Ouvrir</button>
+  </form>
+</dialog>
+
+<dialog id="dlgHse" aria-labelledby="tHse">
+  <form class="dlg scroll" method="dialog">
+    <div class="dtitle neutral"><h3 id="tHse">Espace conducteur</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="hkpis" id="hseKpis"></div>
+    <div class="hgo">
+      <button class="hbig qh" type="button" id="hNewQh">Quart d'heure sécu<small>Lancer et émarger les présents</small></button>
+      <button class="hbig lev" type="button" id="hNewLev">Enlèvement de déchets<small>Benne 4 flux, bac tout-venant, câbles…</small></button>
+      <button class="hbig evt" type="button" id="hNewEvt">Déclarer un événement<small>Accident, presqu'accident, situation dangereuse…</small></button>
+    </div>
+    <div class="hsec"><b>Jours d'arrêt à compléter</b><div class="plist" id="hArret"></div></div>
+    <div class="hsec"><b>Pesées en attente</b><div class="plist" id="hPending"></div></div>
+    <div class="hsec"><b>BSD à solder</b><div class="plist" id="hBsd"></div></div>
+    <div class="hsec"><b>Derniers quarts d'heure</b><div class="plist" id="hQhList"></div></div>
+    <div class="hsec"><b>Derniers enlèvements de déchets</b><div class="plist" id="hLevList"></div></div>
+    <div class="hsec"><b>Derniers événements</b><div class="plist" id="hEvtList"></div></div>
+    <button class="btn" type="button" id="hLock">Verrouiller l'espace conducteur</button>
+  </form>
+</dialog>
+
+<dialog id="dlgQh" aria-labelledby="tQh">
+  <form class="dlg scroll" id="formQh" method="dialog">
+    <div class="dtitle in"><h3 id="tQh">Quart d'heure sécu</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="stamp"><span class="big-t" id="qhTime">--:--</span><span class="small" id="qhDate"></span></div>
+    <div class="quick"><span class="ql">Thème</span><div class="qchips open" id="qhThemes"></div></div>
+    <label class="f">Thème (texte libre)<input id="qhTheme" maxlength="80" placeholder="Ex. : consignation avant intervention"></label>
+    <label class="f">Animateur<input id="qhAnim" maxlength="60" placeholder="Nom de l'animateur"></label>
+    <div class="ql" id="qhPeopleLbl">Présents sur site</div>
+    <div class="qhp" id="qhPeople"></div>
+    <div class="sigbox">
+      <div class="sighead"><span>Signature de l'animateur</span><button class="btn" type="button" id="qhClear">Effacer</button></div>
+      <div class="pad" id="padQh"><canvas></canvas><div class="hint">Signer ici avec le doigt</div></div>
+    </div>
+    <div class="msg" id="qhMsg"></div>
+    <button class="go in" id="qhGo" type="submit">Enregistrer le quart d'heure</button>
+  </form>
+</dialog>
+
+<dialog id="dlgSigP" aria-labelledby="tSigP">
+  <form class="dlg" id="formSigP" method="dialog">
+    <div class="dtitle in"><h3 id="tSigP">Émargement</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="sigbox">
+      <div class="sighead"><span id="sigPWho"></span><button class="btn" type="button" id="sigPClear">Effacer</button></div>
+      <div class="pad" id="padSigP"><canvas></canvas><div class="hint">Signer ici avec le doigt</div></div>
+    </div>
+    <div class="msg" id="sigPMsg"></div>
+    <button class="go in" type="submit">Valider la signature</button>
+  </form>
+</dialog>
+
+<dialog id="dlgQhDet" aria-labelledby="tQhDet">
+  <form class="dlg scroll" method="dialog">
+    <div class="dtitle in"><h3 id="tQhDet">Quart d'heure sécu</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div id="qdBody" class="hsec"></div>
+    <button class="go in" type="button" id="qdSend">Envoyer la feuille d'émargement (PDF)</button>
+  </form>
+</dialog>
+
+<dialog id="dlgLev" aria-labelledby="tLev">
+  <form class="dlg scroll" id="formLev" method="dialog">
+    <div class="dtitle env"><h3 id="tLev">Enlèvement de déchets</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="stamp"><span class="big-t" id="levTime">--:--</span><span class="small" id="levDate"></span></div>
+    <div class="ql">Ce qui part</div>
+    <div class="ecats" id="levType"></div>
+    <div class="quick" id="levDDBox" hidden><span class="ql">Déchet dangereux</span><div class="qchips open" id="levFilDD"></div></div>
+    <div class="quick" id="levNbBox" hidden><span class="ql">Nombre de bacs collectés</span><div class="qchips open" id="levNb"></div></div>
+    <label class="f">Prestataire<input id="levPresta" maxlength="60" placeholder="Nom du prestataire"></label>
+    <div class="qchips open" id="levPrestaChips"></div>
+    <label class="f"><span id="levBonLbl">N° de bordereau</span><input id="levBon" maxlength="40"></label>
+    <div id="levBsdBox" hidden>
+      <label class="f">N° BSD Trackdéchets<input id="levBsd" maxlength="40" placeholder="BSD-AAAAMMJJ-XXXXXXXX"></label>
+      <div class="note">Déchet dangereux : le BSD est obligatoire et s'émet dans Trackdéchets. L'appli ne fait que le suivre.</div>
+    </div>
+    <div class="msg" id="levMsg"></div>
+    <button class="go env" type="submit">Enregistrer l'enlèvement</button>
+    <div class="note" id="levNote">Le tonnage se saisit plus tard, à réception du ticket de pesée (J+1 / J+2).</div>
+  </form>
+</dialog>
+
+<dialog id="dlgEvt" aria-labelledby="tEvt">
+  <form class="dlg scroll" id="formEvt" method="dialog">
+    <div class="dtitle out"><h3 id="tEvt">Déclarer un événement</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="stamp"><span class="big-t" id="evtTime">--:--</span><span class="small" id="evtDate"></span></div>
+    <div class="ql">Catégorie</div>
+    <div class="ecats" id="evtCats"></div>
+    <div class="quick"><span class="ql">Société concernée</span><div class="qchips open" id="evtSocs"></div></div>
+    <label class="f">Société<input id="evtSoc" maxlength="60" placeholder="Nom de la société"></label>
+    <label class="f">Ce qui s'est passé<input id="evtDesc" maxlength="200" placeholder="Une ligne suffit"></label>
+    <label class="f" id="evtJBox" hidden>Jours d'arrêt (si connus, sinon à compléter plus tard)<input id="evtJ" type="text" inputmode="numeric" autocomplete="off"></label>
+    <div class="msg" id="evtMsg"></div>
+    <button class="go out" type="submit" id="evtGo">Enregistrer l'événement</button>
+    <div class="fixrow"><button class="btn danger" type="button" id="evtDel" hidden>Supprimer l'événement</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgPes" aria-labelledby="tPes">
+  <form class="dlg scroll" id="formPes" method="dialog">
+    <div class="dtitle env"><h3 id="tPes">Pesée</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="who"><div class="n" id="pesWhat" style="font-size:20px"></div><div class="s" id="pesSub"></div></div>
+    <label class="f" id="pesTBox">Tonnage du ticket de pesée (t)<input id="pesT" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. : 2,35"></label>
+    <div class="flux4" id="pes4" hidden>
+      <label class="f">Bois (t)<input data-flux="Bois" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="f">Métal (t)<input data-flux="Métal" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="f">Plastique (t)<input data-flux="Plastique" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="f">Carton (t)<input data-flux="Carton" type="text" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <div class="quick" id="pesDevBox"><span class="ql">Devenir du déchet</span><div class="devs" id="pesDev"></div></div>
+    <div class="msg" id="pesMsg"></div>
+    <button class="go env" type="submit">Enregistrer la pesée</button>
+    <div class="fixrow"><button class="btn danger" type="button" id="pesDel">Supprimer la levée</button></div>
   </form>
 </dialog>
 
@@ -436,6 +641,38 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
   </form>
 </dialog>
 
+<dialog id="dlgTitres" aria-labelledby="tTit">
+  <form class="dlg" id="formTit" method="dialog">
+    <div class="dtitle neutral"><h3 id="tTit">Titres et habilitations</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="s" id="titWho" style="font-weight:700"></div>
+    <div class="tsec"><h4>Titres enregistrés</h4><div class="tadded" id="titAdded"></div></div>
+    <div class="tsec">
+      <h4>Conduite d'engins</h4>
+      <div class="hint2">CACES : recommandation → catégorie(s) → date de fin inscrite sur la carte. L'autorisation de conduite de l'employeur est cochée d'office sur chaque ligne : décoche-la si l'engin n'y figure pas.</div>
+      <div class="chips" id="cacR"></div>
+      <div class="chips" id="cacC"></div>
+      <div class="trow"><label>CACES valable jusqu'au<input type="date" id="cacD"></label><button class="btn primary" type="button" id="cacAdd">Ajouter le CACES</button></div>
+      <div class="hint2" style="margin-top:8px">Engin sans CACES, avec autorisation de conduite :</div>
+      <div class="chips" id="autE"></div>
+      <div class="trow"><button class="btn" type="button" id="autAdd">Ajouter l'engin sans CACES</button></div>
+      <div class="trow" style="margin-top:8px"><label>Autorisation de conduite valable jusqu'au (facultatif, une seule date pour tous les engins)<input type="date" id="autD"></label></div>
+    </div>
+    <div class="tsec">
+      <h4>Habilitation électrique</h4>
+      <div class="hint2">Coche les symboles inscrits sur le titre d'habilitation.</div>
+      <div class="chips" id="habS"></div>
+      <div class="trow"><label>Valable jusqu'au<input type="date" id="habD"></label><button class="btn primary" type="button" id="habAdd">Ajouter l'habilitation</button></div>
+    </div>
+    <div class="tsec">
+      <h4>AIPR</h4>
+      <div class="chips" id="aiprC"><button class="chipb" type="button" data-aipr="1" aria-pressed="false">Oui, AIPR présentée</button><button class="chipb" type="button" data-aipr="0" aria-pressed="false">Non</button></div>
+    </div>
+    <div class="msg" id="titMsg"></div>
+    <button class="go in" type="submit" id="titSave">Valider</button>
+    <div class="fixrow"><button class="btn" type="button" id="titNone">Aucun titre (manœuvre, visiteur…)</button></div>
+  </form>
+</dialog>
+
 <dialog id="dlgDetail" aria-labelledby="tDet">
   <form class="dlg" id="formDet" method="dialog">
     <div class="dtitle neutral"><h3 id="tDet">Pointage</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
@@ -444,9 +681,12 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
       <figure><figcaption>Arrivée</figcaption><div id="dSigIn"></div><input type="time" id="dIn" class="num" aria-label="Heure d'arrivée" style="font:500 16px var(--mono);padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)"></figure>
       <figure><figcaption>Départ</figcaption><div id="dSigOut"></div><input type="time" id="dOut" aria-label="Heure de départ" style="font:500 16px var(--mono);padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)"></figure>
     </div>
+    <button class="tog" type="button" id="dMgr" aria-pressed="false" hidden><span class="box">✓</span><span>Sortie faite par le responsable de site (sans émargement)</span></button>
     <div class="pinfo" id="dPerson">
       <div class="line"><span id="dAcc"></span><button class="btn" type="button" id="dAccBtn" hidden>Accueil fait aujourd'hui</button></div>
       <div class="line"><span id="dCardLbl">Carte BTP</span><button class="btn" type="button" id="dCardOk" hidden>Carte vérifiée aujourd'hui</button></div>
+      <div class="line"><span id="dTit">Titres</span><button class="btn" type="button" id="dTitBtn" hidden>Titres et habilitations</button></div>
+      <div class="tlist" id="dTitList"></div>
     </div>
     <div class="msg" id="dMsg"></div>
     <div class="fixrow" id="dActions">
@@ -616,11 +856,13 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
       const flags = [];
       if (!pp.accueil) flags.push(el("span",{class:"pill warn", text:"⚠ Accueil à faire"}));
       if (!pp.carte) flags.push(el("span",{class:"pill warn", text:"⚠ Carte BTP"}));
+      titIssues(pp, fromKey(r.date).getTime() + 43200000).slice(0, 2).forEach(x => flags.push(el("span",{class:"pill " + (x.st === "exp" ? "warn" : x.st),
+        text: (x.st === "soon" ? "" : "⚠ ") + x.txt})));
       const btn = el("button",{class:"row", type:"button", onclick: () => openDetail(r)},
         el("div",{class:"who"}, el("div",{class:"n", text:`${r.nom} ${r.prenom}`}), el("div",{class:"s", text:r.societe}),
           (r.sorties || []).length ? el("div",{class:"so", text:"Sorties : " + sortiesTxt(r, true)}) : null, flags.length ? el("div",{class:"flags"}, ...flags) : null),
         el("div",{class:"tm c-in"}, el("span",{class:"lblm", text:"Arrivée"}), hhmm(r.ta)),
-        el("div",{class:"tm c-out"}, el("span",{class:"lblm", text:"Départ"}), r.td ? hhmm(r.td) : openSortie(r) ? el("span",{class:"pill pause", text:"En pause"}) : el("span",{class:"pill on", text:"Sur site"})),
+        el("div",{class:"tm c-out"}, el("span",{class:"lblm", text:"Départ"}), r.td ? (r.outMgr ? el("span",{}, hhmm(r.td) + " ", el("span",{class:"pill warn", text:"Resp."})) : hhmm(r.td)) : r.date < S.today ? el("span",{class:"pill warn", text:"Non pointé"}) : openSortie(r) ? el("span",{class:"pill pause", text:"En pause"}) : el("span",{class:"pill on", text:"Sur site"})),
         el("div",{class:"tm c-dur"}, el("span",{class:"lblm", text:"Durée"}), dur(workMs(r, r.td || (S.view===S.today ? now : r.ta)))),
         el("div",{class:"sigs c-sig"}, sig(r.sigIn), sig(r.sigOut)));
       box.append(btn);
@@ -630,7 +872,7 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
   // ---------- Arrivée
   let inWhen = null;
   function openIn() {
-    $("formIn").reset(); $("inMsg").textContent = ""; $("inFix").hidden = true; inWhen = null; inAcc = false; inCard = false;
+    $("formIn").reset(); $("inMsg").textContent = ""; $("inFix").hidden = true; inWhen = null; inAcc = false; inCard = false; inTit = null;
     const now = new Date(); setStamp("in", now);
     $("inFixDate").value = dayKey(now); $("inFixTime").value = hhmm(now);
     fillQuick(""); fillSocList(); fillReturns();
@@ -679,8 +921,153 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
     $("goIn").disabled = !(n && p && s && padIn.signed && !msg);
   }
 
+
+  // ---------- Titres : CACES, autorisations de conduite, habilitations électriques, AIPR
+  const CACES = {
+    "R482 Engins de chantier": ["A", "B1", "B2", "B3", "C1", "C2", "C3", "D", "E", "F", "G"],
+    "R486 Nacelles (PEMP)": ["A", "B", "C"],
+    "R489 Chariots": ["1A", "1B", "2A", "2B", "3", "4", "5", "6", "7"],
+    "R490 Grue auxiliaire": [],
+    "R483 Grue mobile": ["A", "B"],
+    "R487 Grue à tour": ["1", "2", "3"],
+    "R484 Pont roulant": ["1", "2"],
+    "R485 Gerbeur": ["1", "2"]
+  };
+  const ENGINS = ["Nacelle", "Chariot", "Télescopique", "Mini-pelle", "Pelle", "Chargeuse", "Tombereau / dumper", "Compacteur", "Grue auxiliaire", "Transpalette électrique"];
+  const HABS = ["B0", "H0", "H0V", "BF", "HF", "BS", "BE Manœuvre", "BP", "B1", "B1V", "B2", "B2V", "B2V Essai", "BR", "BC", "BE Essai", "BE Mesurage", "BE Vérification", "H1", "H1V", "H2", "H2V", "HC", "HE"];
+  const TIT_TYPE = { caces: "Conduite (CACES)", engin: "Conduite (sans CACES)", hab: "Habilitation électrique" };
+  const SOON_DAYS = 60; // marge pour programmer le recyclage
+  const isDrive = t => t.t === "caces" || t.t === "engin";
+  const finTxt = k => k ? fromKey(k).toLocaleDateString("fr-FR") : "";
+  // État d'un titre à une date de référence : valide, expire bientôt (60 j), expiré
+  function titState(fin, ref = Date.now()) {
+    if (!fin) return "ok";
+    const end = fromKey(fin); end.setHours(23, 59, 59, 999);
+    const d = (end.getTime() - ref) / 86400000;
+    return d < 0 ? "exp" : d <= SOON_DAYS ? "soon" : "ok";
+  }
+  const titShort = t => t.t === "hab" ? "Hab. " + t.lib : t.t === "engin" ? t.lib + " (sans CACES)" : "CACES " + t.lib;
+  // Points à surveiller : titre expiré, autorisation de conduite manquante, expiration sous 60 jours
+  function titIssues(p, ref) {
+    const out = [], L = (p && p.titres) || [];
+    L.forEach(t => {
+      const s = titState(t.fin, ref);
+      if (s === "exp") out.push({ st: "exp", txt: `${titShort(t)} expiré` });
+      else if (s === "soon") out.push({ st: "soon", txt: `${titShort(t)} expire le ${finTxt(t.fin)}` });
+      if (isDrive(t) && t.auto === false) out.push({ st: "noauto", txt: `Autorisation de conduite manquante : ${t.lib}` });
+    });
+    if (p && p.autoFin && L.some(t => isDrive(t) && t.auto !== false)) {
+      const s = titState(p.autoFin, ref);
+      if (s === "exp") out.push({ st: "exp", txt: "Autorisation de conduite expirée" });
+      else if (s === "soon") out.push({ st: "soon", txt: `Autorisation de conduite expire le ${finTxt(p.autoFin)}` });
+    }
+    const rank = { exp: 0, noauto: 1, soon: 2 };
+    return out.sort((a, b) => rank[a.st] - rank[b.st]);
+  }
+  function titChips(p) {
+    const out = [];
+    if (!p || !p.titresMaj) return [el("span", { class: "tchip none", text: "Non renseignés" })];
+    const L = p.titres || [];
+    L.forEach(t => {
+      const st = titState(t.fin), cls = st === "exp" ? "exp" : isDrive(t) && t.auto === false ? "noauto" : st;
+      const fin = t.fin ? (st === "exp" ? " · expiré le " : " · jusqu'au ") + finTxt(t.fin) : "";
+      const aut = isDrive(t) ? (t.auto === false ? " · sans autorisation" : " · autorisé") : "";
+      out.push(el("span", { class: "tchip " + cls, text: `${cls === "exp" || cls === "noauto" ? "⚠ " : ""}${titShort(t)}${fin}${aut}` }));
+    });
+    if (L.some(t => isDrive(t) && t.auto !== false)) {
+      const st = titState(p.autoFin);
+      out.push(el("span", { class: "tchip " + st, text: `${st === "exp" ? "⚠ " : ""}Autorisation de conduite${p.autoFin ? (st === "exp" ? " · expirée le " : " · jusqu'au ") + finTxt(p.autoFin) : " vue"}` }));
+    }
+    if (p.aipr === true) out.push(el("span", { class: "tchip ok", text: "AIPR" }));
+    if (!out.length) out.push(el("span", { class: "tchip none", text: "Aucun titre déclaré" }));
+    return out;
+  }
+  function titAlert(p) {
+    const iss = titIssues(p);
+    const exp = iss.filter(x => x.st === "exp"), noauto = iss.filter(x => x.st === "noauto"), soon = iss.filter(x => x.st === "soon");
+    const bad = [...exp, ...noauto];
+    return { exp, noauto, soon, bad, txt: bad.length ? "⚠ " + bad.map(x => x.txt).join(" · ") : soon.length ? soon.map(x => x.txt).join(" · ") : "" };
+  }
+
+  // Dialogue de saisie
+  let tw = null, twSave = null, cacSel = null;
+  const chip = (txt, attrs = {}) => el("button", { class: "chipb", type: "button", "aria-pressed": "false", text: txt, ...attrs });
+  const toggle = b => b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+  const picked = box => [...box.querySelectorAll('[aria-pressed="true"]')].map(b => b.dataset.v);
+  Object.keys(CACES).forEach(r => $("cacR").append(chip(r, { "data-v": r, onclick: e => {
+    cacSel = r; $("cacR").querySelectorAll(".chipb").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+    $("cacC").replaceChildren(...CACES[r].map(c => chip("Cat. " + c, { "data-v": c, onclick: ev => toggle(ev.currentTarget) })));
+    $("cacC").hidden = !CACES[r].length;
+  } })));
+  ENGINS.forEach(n => $("autE").append(chip(n, { "data-v": n, onclick: e => toggle(e.currentTarget) })));
+  HABS.forEach(n => $("habS").append(chip(n, { "data-v": n, onclick: e => toggle(e.currentTarget) })));
+  $("aiprC").querySelectorAll("[data-aipr]").forEach(b => b.addEventListener("click", () => {
+    tw.aipr = b.dataset.aipr === "1"; paintTw();
+  }));
+  function resetPickers() {
+    cacSel = null; $("cacC").replaceChildren(); $("cacC").hidden = true;
+    document.querySelectorAll("#dlgTitres .chipb:not([data-aipr])").forEach(b => b.setAttribute("aria-pressed", "false"));
+    ["cacD", "habD"].forEach(id => $(id).value = "");
+  }
+  $("autD").addEventListener("input", () => { if (tw) tw.autoFin = $("autD").value || null; });
+  function paintTw() {
+    $("titAdded").replaceChildren(...(tw.list.length ? tw.list.map((t, i) => {
+      const st = titState(t.fin);
+      return el("div", { class: "it" },
+        el("span", {}, el("b", { text: TIT_TYPE[t.t] + " · " }), t.lib + (t.fin ? ` · valable jusqu'au ${finTxt(t.fin)}` : ""),
+          st !== "ok" ? el("span", { class: "pill " + (st === "exp" ? "warn" : "soon"), text: st === "exp" ? " expiré " : " expire bientôt ", style: "margin-left:6px" }) : null),
+        isDrive(t) ? el("button", { class: "autot" + (t.auto === false ? " off" : ""), type: "button", "aria-pressed": String(t.auto !== false),
+          text: t.auto === false ? "✗ Sans autorisation" : "✓ Autorisation vue", onclick: () => { t.auto = t.auto === false; paintTw(); } }) : null,
+        el("button", { class: "x2", type: "button", "aria-label": "Retirer", text: "×", onclick: () => { tw.list.splice(i, 1); paintTw(); } }));
+    }) : [el("div", { class: "hint2", text: "Aucun titre ajouté pour l'instant." })]));
+    $("aiprC").querySelectorAll("[data-aipr]").forEach(b => b.setAttribute("aria-pressed", String(tw.aipr === (b.dataset.aipr === "1"))));
+  }
+  function openTitres(who, init, onSave) {
+    tw = { list: (init && init.titres || []).map(t => ({ ...t })), aipr: init && typeof init.aipr === "boolean" ? init.aipr : null, autoFin: (init && init.autoFin) || null };
+    $("autD").value = tw.autoFin || "";
+    twSave = onSave; $("titWho").textContent = who; $("titMsg").textContent = "";
+    resetPickers(); paintTw(); $("dlgTitres").showModal();
+  }
+  const twErr = m => { $("titMsg").textContent = m; };
+  $("cacAdd").addEventListener("click", () => {
+    if (!cacSel) return twErr("Choisis la recommandation CACES (R482, R486…).");
+    const cats = picked($("cacC"));
+    if (CACES[cacSel].length && !cats.length) return twErr("Coche au moins une catégorie.");
+    if (!$("cacD").value) return twErr("Indique la date de fin de validité du CACES.");
+    const r = cacSel.split(" ")[0];
+    (cats.length ? cats : [""]).forEach(c => {
+      const lib = (r + " " + c).trim();
+      tw.list = tw.list.filter(t => !(t.t === "caces" && t.lib === lib));
+      tw.list.push({ t: "caces", lib, fin: $("cacD").value, auto: true });
+    });
+    twErr(""); resetPickers(); paintTw();
+  });
+  $("autAdd").addEventListener("click", () => {
+    const e = picked($("autE")); if (!e.length) return twErr("Coche au moins un engin.");
+    e.forEach(n => { tw.list = tw.list.filter(t => !(t.t === "engin" && t.lib === n)); tw.list.push({ t: "engin", lib: n, fin: null, auto: true }); });
+    twErr(""); resetPickers(); paintTw();
+  });
+  $("habAdd").addEventListener("click", () => {
+    const h = picked($("habS")); if (!h.length) return twErr("Coche au moins un symbole d'habilitation.");
+    if (!$("habD").value) return twErr("Indique la date de fin de validité de l'habilitation.");
+    tw.list = tw.list.filter(t => t.t !== "hab");
+    tw.list.push({ t: "hab", lib: h.join(" "), fin: $("habD").value });
+    twErr(""); resetPickers(); paintTw();
+  });
+  async function finishTit(res) {
+    try { await twSave(res); $("dlgTitres").close(); } catch (err) { twErr(writeError(err)); }
+  }
+  $("formTit").addEventListener("submit", e => {
+    e.preventDefault();
+    const pending = picked($("cacC")).length || picked($("autE")).length || picked($("habS")).length || cacSel;
+    if (pending) return twErr("Une saisie est en cours : touche « Ajouter » dans sa rubrique, ou retire la sélection.");
+    if (!tw.list.length && tw.aipr === null) return twErr("Rien de saisi : ajoute un titre ou touche « Aucun titre ».");
+    finishTit({ titres: tw.list, aipr: tw.aipr === null ? false : tw.aipr, autoFin: tw.list.some(isDrive) ? tw.autoFin : null, titresMaj: Date.now() });
+  });
+  $("titNone").addEventListener("click", () => finishTit({ titres: [], aipr: false, autoFin: null, titresMaj: Date.now() }));
+
   // ---------- Accueil sécurité + carte BTP
-  let inAcc = false, inCard = false;
+  let inAcc = false, inCard = false, inTit = null;
   const shortDate = ms => new Date(ms).toLocaleDateString("fr-FR");
   function refreshAcc() {
     const n = $("fNom").value.trim(), p = $("fPrenom").value.trim(), s = $("fSoc").value.trim();
@@ -702,7 +1089,20 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
     $("accTog").setAttribute("aria-pressed", String(inAcc));
     $("cardTog").hidden = !first;
     $("cardTog").setAttribute("aria-pressed", String(inCard));
+    // Titres : saisis à la première venue (ou tant qu'ils ne sont pas renseignés) ; alerte non bloquante si expiré
+    const tp = inTit ? { ...(pp || {}), ...inTit } : pp;
+    const al = titAlert(tp);
+    const showTit = first || !(pp && pp.titresMaj) || !!inTit || al.txt;
+    $("titBox").hidden = !showTit;
+    $("titList").replaceChildren(...titChips(tp));
+    $("titOpen").textContent = tp && tp.titresMaj ? "Modifier" : "Saisir";
+    if (al.bad.length) box.classList.remove("ok");
   }
+  $("titOpen").addEventListener("click", () => {
+    const nom = $("fNom").value.trim().toUpperCase(), prenom = capFirst($("fPrenom").value), soc = $("fSoc").value.trim().toUpperCase();
+    const pp = S.byId[personKey(nom, prenom, soc)];
+    openTitres(`${nom} ${prenom} · ${soc}`, inTit || pp, async res => { inTit = res; refreshAcc(); });
+  });
   $("accTog").addEventListener("click", () => { inAcc = !inAcc; refreshAcc(); });
   $("cardTog").addEventListener("click", () => { inCard = !inCard; refreshAcc(); });
   padIn.onChange = checkIn;
@@ -722,10 +1122,12 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
       const prev = S.byId[k] || {};
       const carte = prev.carte || (!S.byId[k] && inCard ? when.getTime() : null);
       const accueil = prev.accueil || (inAcc ? when.getTime() : null);
-      await S.db.doc("personnes/" + k).set({ ...prev, nom, prenom, societe, lastSeen: when.getTime(), accueil, carte });
+      const np = { ...prev, nom, prenom, societe, lastSeen: when.getTime(), accueil, carte, ...(inTit || {}) };
+      await S.db.doc("personnes/" + k).set(np);
       $("dlgIn").close();
-      const todo = [accueil ? "" : "accueil", carte ? "" : "carte BTP"].filter(Boolean);
-      toast(`Arrivée de ${nom} ${prenom} à ${hhmm(when)}${todo.length ? " · à faire : " + todo.join(", ") : ""}`);
+      const todo = [accueil ? "" : "accueil", carte ? "" : "carte BTP", np.titresMaj ? "" : "titres"].filter(Boolean);
+      const al = titAlert(np);
+      toast(`Arrivée de ${nom} ${prenom} à ${hhmm(when)}${todo.length ? " · à faire : " + todo.join(", ") : ""}${al.bad.length ? " · " + al.txt : ""}`);
     } catch (err) { $("inMsg").textContent = writeError(err); $("goIn").disabled = false; }
   });
 
@@ -751,9 +1153,22 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
     const o = openSortie(r);
     $("pkSub").textContent = o ? `${r.societe} · en pause (${o.motif}) depuis ${hhmm(o.out)}` : `${r.societe} · arrivé à ${hhmm(r.ta)}`;
     $("tempBox").hidden = !!o;
+    $("outMgr").setAttribute("aria-pressed", "false"); $("outSigBox").hidden = false; $("goOut").textContent = "Valider le départ";
     $("outPick").hidden = true; $("outSign").hidden = false; padOut.size(); padOut.clear(); checkOut();
   }
-  function checkOut() { $("goOut").disabled = !(outRow && padOut.signed); }
+  const outByMgr = () => $("outMgr").getAttribute("aria-pressed") === "true";
+  function checkOut() { $("goOut").disabled = !(outRow && (padOut.signed || outByMgr())); }
+  // Sortie par le responsable de site : une case, sans signature, protégée par le code (valable 15 min)
+  function setOutMgr(on) {
+    $("outMgr").setAttribute("aria-pressed", String(on)); $("outSigBox").hidden = on;
+    $("goOut").textContent = on ? "Valider la sortie (responsable de site)" : "Valider le départ";
+    if (on) padOut.clear(); else { padOut.size(); padOut.clear(); }
+    checkOut();
+  }
+  $("outMgr").addEventListener("click", () => {
+    if (outByMgr()) { setOutMgr(false); return; }
+    askCode(() => setOutMgr(true));
+  });
   padOut.onChange = checkOut;
   $("outSearch").addEventListener("input", e => fillPresent(e.target.value));
   $("pkChange").addEventListener("click", () => { outRow = null; $("outPick").hidden = false; $("outSign").hidden = true; checkOut(); });
@@ -774,11 +1189,12 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
     if (when.getTime() < outRow.ta) { $("outMsg").textContent = "L'heure de départ est avant l'heure d'arrivée."; return; }
     $("goOut").disabled = true;
     try {
-      const upd = { td: when.getTime(), sigOut: padOut.image() };
+      const mgr = outByMgr();
+      const upd = mgr ? { td: when.getTime(), sigOut: null, outMgr: Date.now() } : { td: when.getTime(), sigOut: padOut.image() };
       // Parti sans revenir de pause : la pause se termine au départ
       if (openSortie(outRow)) upd.sorties = outRow.sorties.map(x => x.back ? x : { ...x, back: Math.max(x.out, when.getTime()) });
       await S.db.doc("pointages/" + outRow.id).update(upd);
-      $("dlgOut").close(); toast(`Départ de ${outRow.nom} ${outRow.prenom} à ${hhmm(when)}`);
+      $("dlgOut").close(); toast(`Départ de ${outRow.nom} ${outRow.prenom} à ${hhmm(when)}${mgr ? " · sortie par le responsable de site" : ""}`);
     } catch (err) { $("outMsg").textContent = writeError(err); $("goOut").disabled = false; }
   });
 
@@ -792,6 +1208,8 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
     $("dIn").value = hhmm(r.ta); $("dOut").value = r.td ? hhmm(r.td) : "";
     $("dSorties").textContent = (r.sorties || []).length ? `Sorties : ${sortiesTxt(r, true)} · pauses ${dur(pauseMs(r, r.td || Date.now()))}` : "";
     [$("dIn"),$("dOut"),$("dSave"),$("dDel")].forEach(x => x.disabled = !S.canWrite);
+    $("dMgr").hidden = !!r.sigOut || !S.canWrite;
+    $("dMgr").setAttribute("aria-pressed", String(!!r.outMgr));
     paintPerson();
     $("dlgDetail").showModal();
   }
@@ -802,7 +1220,20 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
     $("dAccBtn").hidden = !p || !!p.accueil || !S.canWrite;
     $("dCardLbl").textContent = p && p.carte ? (typeof p.carte === "number" ? `✓ Carte BTP vérifiée le ${shortDate(p.carte)}` : "✓ Carte BTP vérifiée") : "⚠ Carte BTP non vérifiée";
     $("dCardOk").hidden = !p || !!p.carte || !S.canWrite;
+    const al = titAlert(p);
+    $("dTit").textContent = !p || !p.titresMaj ? "⚠ Titres non renseignés" : al.exp.length ? "⚠ Titre expiré" : al.noauto.length ? "⚠ Autorisation de conduite manquante" : al.soon.length ? "Titre expirant sous 60 jours : prévoir le recyclage" : "✓ Titres renseignés";
+    $("dTitList").replaceChildren(...titChips(p));
+    $("dTitBtn").hidden = !p || !S.canWrite;
+    $("dTitBtn").textContent = p && p.titresMaj ? "Modifier les titres" : "Saisir les titres";
   }
+  $("dTitBtn").addEventListener("click", () => {
+    const k = detRow.personKey, p = S.byId[k];
+    openTitres(`${detRow.nom} ${detRow.prenom} · ${detRow.societe}`, p, async res => {
+      await S.db.doc("personnes/" + k).update(res);
+      if (S.byId[k]) S.byId[k] = { ...S.byId[k], ...res };
+      toast("Titres enregistrés"); render(); paintPerson();
+    });
+  });
   $("dCardOk").addEventListener("click", async () => {
     const k = detRow.personKey, t = Date.now();
     try {
@@ -825,8 +1256,19 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
     if (!$("dIn").value) { $("dMsg").textContent = "L'heure d'arrivée est obligatoire."; return; }
     const ta = at($("dIn").value), td = $("dOut").value ? at($("dOut").value) : null;
     if (td !== null && td < ta) { $("dMsg").textContent = "L'heure de départ est avant l'heure d'arrivée."; return; }
-    try { await S.db.doc("pointages/" + detRow.id).update({ ta, td }); $("dlgDetail").close(); toast("Heures corrigées"); }
+    const mgr = !$("dMgr").hidden && $("dMgr").getAttribute("aria-pressed") === "true";
+    if (mgr && td === null) { $("dMsg").textContent = "Indique l'heure de départ."; return; }
+    if (!detRow.sigOut && td !== null && !detRow.td && !mgr) { $("dMsg").textContent = "Départ sans signature : coche « Sortie faite par le responsable de site »."; return; }
+    const upd = { ta, td };
+    if (!detRow.sigOut) upd.outMgr = mgr && td !== null ? (detRow.outMgr || Date.now()) : null;
+    try { await S.db.doc("pointages/" + detRow.id).update(upd); $("dlgDetail").close(); toast(upd.outMgr && !detRow.outMgr ? "Sortie enregistrée par le responsable de site" : "Heures corrigées"); }
     catch (err) { $("dMsg").textContent = writeError(err); }
+  });
+  $("dMgr").addEventListener("click", () => {
+    const set = on => { $("dMgr").setAttribute("aria-pressed", String(on));
+      if (on && !$("dOut").value) { $("dOut").value = detRow.date === S.today ? hhmm(Date.now()) : ""; if (!$("dOut").value) $("dOut").focus(); }
+      if (on) $("dMsg").textContent = "Vérifie l'heure de départ, puis « Enregistrer les heures »."; };
+    if ($("dMgr").getAttribute("aria-pressed") === "true") set(false); else askCode(() => set(true));
   });
   $("dDel").addEventListener("click", () => { $("dConfirm").hidden = false; $("dActions").hidden = true; });
   $("dDelNo").addEventListener("click", () => { $("dConfirm").hidden = true; $("dActions").hidden = false; });
@@ -972,7 +1414,7 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
             if (im) { const bw = w - 8, bh = ROW - 6, k = Math.min(bw / im.w, bh / im.h), iw = im.w * k, ih = im.h * k;
               images.push(im); const n = images.length - 1; imgs.push(n);
               ops += `q ${iw.toFixed(1)} 0 0 ${ih.toFixed(1)} ${(x + 4 + (bw - iw) / 2).toFixed(1)} ${(H - y - 3 - (bh + ih) / 2).toFixed(1)} cm /Im${n} Do Q\n`; }
-            else ops += txt(x + 4, y + 19, c === 7 && !r.td ? "" : "Non signé", 8, false, .45);
+            else ops += txt(x + 4, y + 19, c === 7 && !r.td ? "" : c === 7 && r.outMgr ? "Sortie par le resp. de site" : "Non signé", 8, false, .45);
           } else {
             const bold = c === 1, warn = c === 10 && !pp.accueil;
             ops += txt(x + 4, y + 19, PDFW.fit(vals[c], w - 8, 9, bold), 9, bold, warn ? .1 : 0) ;
@@ -1072,7 +1514,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
 <fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF033A6E"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFBE4EF"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF1F4F7"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFC8296F"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3E8EE"/><bgColor indexed="64"/></patternFill></fill></fills>
 <borders count="4"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFB8C0C8"/></left><right style="thin"><color rgb="FFB8C0C8"/></right><top style="thin"><color rgb="FFB8C0C8"/></top><bottom style="thin"><color rgb="FFB8C0C8"/></bottom><diagonal/></border><border><left style="thick"><color rgb="FFFFFFFF"/></left><right style="thick"><color rgb="FFFFFFFF"/></right><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="medium"><color rgb="FF033A6E"/></bottom><diagonal/></border></borders>
 <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-<cellXfs count="26">
+<cellXfs count="27">
 <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
 <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
 <xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
@@ -1099,6 +1541,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
 <xf numFmtId="166" fontId="10" fillId="6" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
 <xf numFmtId="166" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
 <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center" indent="1"/></xf>
+<xf numFmtId="9" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
 </cellXfs>
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`;
@@ -1107,7 +1550,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     // 19 titre tableau de bord · 20 titre de section · 21-23 ligne total (texte, entier, décimal) · 24 décimal 0.0 · 25 texte simple
     const ST = { head: 1, date: 2, text: 3, dec2: 4, title: 5, sub: 6, num: 7, warn: 8,
       tLab: 9, tInt: 10, tDec: 11, tPct: 12, tH: 13, tSub: 14, wLab: 15, wInt: 16, wPct: 17, wSub: 18,
-      dTitle: 19, sect: 20, totT: 21, totN: 22, totD: 23, dec1: 24, plain: 25 };
+      dTitle: 19, sect: 20, totT: 21, totN: 22, totD: 23, dec1: 24, plain: 25, pct: 26 };
     function b64bytes(dataUrl) {
       const b = atob(dataUrl.split(",")[1] || ""); const u = new Uint8Array(b.length);
       for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u;
@@ -1141,7 +1584,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     }
 
     /** rows: pointages triés. logos: [dataURL PNG] (entreprise, client). Renvoie un Uint8Array .xlsx */
-    function build({ site, periodLabel, rows, helpers, month, logos = [] }) {
+    function build({ site, periodLabel, rows, helpers, month, logos = [], hse = null }) {
       const { fromKey, hhmm, byId = {}, dayKey } = helpers;
       const media = [];        // PNG bytes, globaux au classeur
       const charts = [];       // XML des graphiques
@@ -1172,7 +1615,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
         hRows.push({ ht: 36, cells: [
           [d, ST.date], [d.toLocaleDateString("fr-FR", { weekday: "long" }), ST.text], [r.nom, ST.text], [r.prenom, ST.text], [r.societe, ST.text],
           [hhmm(r.ta), ST.num], [r.sigIn ? "" : "Non signé", ST.num],
-          r.td ? [hhmm(r.td), ST.num] : ["Non pointé", ST.warn], [r.td && !r.sigOut ? "Non signé" : "", ST.num],
+          r.td ? [hhmm(r.td), ST.num] : ["Non pointé", ST.warn], r.td && !r.sigOut ? (r.outMgr ? ["Sortie par le responsable de site, sans émargement", ST.warn] : ["Non signé", ST.num]) : ["", ST.num],
           [sortiesTxt(r, true), ST.text],
           [(r.sorties || []).length ? Math.round(pauseMs(r, r.td || Date.now()) / 36000) / 100 : "", ST.dec2],
           [r.td ? Math.round(workMs(r, r.td) / 36000) / 100 : "", ST.dec2],
@@ -1194,10 +1637,10 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
       const agg = {};
       rows.forEach(r => { const k = r.date + "|" + r.societe; const a = agg[k] || (agg[k] = { date: r.date, soc: r.societe, people: new Set(), minTa: Infinity, maxTd: null, open: 0 });
         a.people.add(r.personKey); a.minTa = Math.min(a.minTa, r.ta);
-        if (r.td) a.maxTd = Math.max(a.maxTd || 0, r.td); else a.open++; });
+        if (r.td) a.maxTd = Math.max(a.maxTd || 0, r.td); else a.open++; if (r.td && r.outMgr) a.open++; });
       Object.values(agg).forEach(a => { a.h = a.maxTd && a.maxTd > a.minTa ? (a.maxTd - a.minTa) / 3600000 : null; });
       const groups = Object.values(agg).sort((a, b) => a.date.localeCompare(b.date) || a.soc.localeCompare(b.soc));
-      const syn = [{ cells: ["Date", "Société", "Personnes", "1re arrivée", "Dernier départ", "Heures de présence", "Départs non pointés"].map(h => [h, ST.head]), ht: 28 }];
+      const syn = [{ cells: ["Date", "Société", "Personnes", "1re arrivée", "Dernier départ", "Heures de présence", "Départs sans émargement"].map(h => [h, ST.head]), ht: 28 }];
       groups.forEach(a => syn.push({ cells: [[fromKey(a.date), ST.date], [a.soc, ST.text], [a.people.size, ST.num], [hhmm(a.minTa), ST.num],
         a.maxTd ? [hhmm(a.maxTd), ST.num] : ["—", ST.warn], a.h != null ? [Math.round(a.h * 100) / 100, ST.dec2] : ["", ST.num], [a.open, a.open ? ST.warn : ST.num]] }));
       const dayEnd = syn.length;
@@ -1207,8 +1650,9 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
       const socs = {};
       const S0 = s => socs[s] || (socs[s] = { soc: s, people: new Set(), n: 0, h: 0, days: new Set(), acc: 0, sansAcc: new Set(), sansCarte: new Set() });
       const days = {};
-      let openPast = 0, openToday = 0;
+      let openPast = 0, openToday = 0, mgrOut = 0;
       rows.forEach(r => {
+        if (r.td && r.outMgr) mgrOut++;
         const s = S0(r.societe), p = byId[r.personKey] || {};
         const d = days[r.date] || (days[r.date] = { date: r.date, people: new Set(), socs: new Set(), minTa: Infinity, maxTd: null });
         s.people.add(r.personKey); s.n++; s.days.add(r.date); d.people.add(r.personKey); d.socs.add(r.societe);
@@ -1235,6 +1679,47 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
       const socList = Object.values(socs).filter(s => s.n > 0).sort((a, b) => b.h - a.h || a.soc.localeCompare(b.soc));
       const r1 = v => Math.round(v * 10) / 10;
 
+      // ================= Prévention & environnement =================
+      let hTiles = null, hz = null;
+      if (hse) {
+        const qhs = hse.qhs.slice().sort((a, b) => a.ts - b.ts), levs = hse.levees.slice().sort((a, b) => a.ts - b.ts);
+        const wk = k => { const d = fromKey(k); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dayKey(d); };
+        const prevus = dayList.length ? (hse.freq || 1) : 0;
+        const pres = qhs.reduce((t, q) => t + q.presents.length, 0), em = qhs.reduce((t, q) => t + Object.keys(q.part).length, 0);
+        const sens = new Set(qhs.flatMap(q => Object.keys(q.part)));
+        const nonSens = [...persons].filter(k => !sens.has(k));
+        const items = levs.flatMap(l => l.items || []);
+        const pesItems = items.filter(x => x.t != null);
+        const tonnes = pesItems.reduce((t, x) => t + x.t, 0), valo = pesItems.filter(x => x.devenir !== "elimination").reduce((t, x) => t + x.t, 0);
+        const missing = levs.filter(l => l.needs && l.tonnes == null).length, pesees = levs.filter(l => l.needs && l.tonnes != null).length;
+        const nT = t => levs.filter(l => l.type === t).length, bacs = levs.filter(l => l.type === "tv").reduce((t, l) => t + (l.nb || 1), 0);
+        const m3 = 0;
+        const bsds = levs.filter(l => l.bsd), bsdOk = bsds.filter(l => l.bsdSolde).length;
+        const fr = v => r1(v).toString().replace(".", ",");
+        hz = { qhs, levs, tonnes, valo, m3, items };
+        hTiles = [
+          { lab: "Quarts d'heure sécu tenus", v: qhs.length, st: ST.tInt, sub: `objectif : au moins ${hse.freq || 1} par mois`, warn: qhs.length < prevus },
+          { lab: "Taux de participation", v: pres ? em / pres : 0, st: ST.tPct, sub: `${em} émargement(s) sur ${pres} présent(s)` },
+          { lab: "Intervenants non sensibilisés", v: nonSens.length, st: ST.tInt, sub: nonSens.length ? "présents ce mois, aucun ¼ h suivi" : "tous ont suivi au moins un ¼ h", warn: nonSens.length > 0 },
+          { lab: "Enlèvements de déchets", v: levs.length, st: ST.tInt, sub: `${nT("4flux")} benne(s) 4 flux · ${bacs} bac(s) tout-venant · ${nT("cables")} départ(s) câbles` },
+          { lab: "Tonnes évacuées (pesées)", v: r1(tonnes), st: ST.tDec, sub: `${pesees} pesée(s) reçue(s) · tout-venant non pesé` },
+          { lab: "Taux de valorisation", v: tonnes ? valo / tonnes : 0, st: ST.tPct, sub: `${fr(valo)} t valorisées, calculé sur les flux pesés` },
+          { lab: "Pesées manquantes", v: missing, st: ST.tInt, sub: missing ? "tickets de pesée à saisir" : "tous les tickets sont saisis", warn: missing > 0 },
+          { lab: "BSD émis", v: bsds.length, st: ST.tInt, sub: `${bsdOk} soldé(s) · ${bsds.length - bsdOk} en attente`, warn: bsds.length > bsdOk }
+        ];
+        const ev = hse.ev;
+        if (ev) {
+          const L = ev.list, n = c => L.filter(e => e.cat === c).length, aaa = n("aaa");
+          const jrs = L.filter(e => e.cat === "aaa").reduce((t, e) => t + (e.jours || 0), 0);
+          const brk = ev.cats.map(([c, t]) => [n(c), t]).filter(x => x[0]).map(([v, t]) => `${v} ${t.toLowerCase()}`).join(" · ");
+          hTiles.push(
+            { lab: "Événements HSE du mois", v: L.length, st: ST.tInt, sub: brk || "aucun événement déclaré" },
+            { lab: "Accidents avec arrêt", v: aaa, st: ST.tInt, sub: aaa ? `${jrs} jour(s) d'arrêt déclarés` : `${n("asa")} accident(s) sans arrêt`, warn: aaa > 0 },
+            { lab: "Jours sans accident avec arrêt", v: ev.sansAT ?? 0, st: ST.tInt, sub: `au ${fromKey(ev.endKey).toLocaleDateString("fr-FR")}` });
+          hz.ev = { ...ev, aaa, jrs };
+        }
+      }
+
       // ================= Tableau de bord =================
       // Colonnes : A marge, B→M douze colonnes égales (4 tuiles de 3 colonnes)
       const dCols = [2, ...Array(12).fill(11.5)];
@@ -1255,21 +1740,25 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
         { lab: "Effectif moyen / jour", v: r1(avgEff), st: ST.tDec, sub: peak ? `pic : ${peak.people.size} le ${short(peak.date)}` : "" },
         { lab: "Accueils sécurité du mois", v: accMonth, st: ST.tInt, sub: `${nPers ? Math.round(withAcc / nPers * 100) : 0} % des intervenants accueillis`, warn: withAcc < nPers },
         { lab: "Cartes BTP vérifiées", v: nPers ? withCard / nPers : 0, st: ST.tPct, sub: `${withCard} sur ${nPers} intervenant(s)`, warn: withCard < nPers },
-        { lab: "Départs non pointés", v: openPast, st: ST.tInt, sub: openToday ? `+ ${openToday} encore sur site aujourd'hui` : (openPast ? "à régulariser dans le journal" : "aucun oubli"), warn: openPast > 0 },
+        { lab: "Départs sans émargement", v: openPast + mgrOut, st: ST.tInt, sub: `${openPast} non pointé(s) · ${mgrOut} sortie(s) par le responsable${openToday ? ` · + ${openToday} sur site aujourd'hui` : ""}`, warn: openPast + mgrOut > 0 },
         { lab: "Présence moyenne d'une société", v: r1(avgSocDay), st: ST.tH, sub: `par jour · ${groups.length} journée(s)-société` }
       ];
       const warnOf = st => st === ST.tPct ? ST.wPct : ST.wInt;
-      tiles.forEach((t, i) => {
-        const base = i < 4 ? 5 : 9, c1 = 1 + (i % 4) * 3, c2 = c1 + 2;
-        span(base, c1, c2, t.lab.toUpperCase(), t.warn ? ST.wLab : ST.tLab);
-        span(base + 1, c1, c2, t.v, t.warn ? warnOf(t.st) : t.st);
-        span(base + 2, c1, c2, t.sub, t.warn ? ST.wSub : ST.tSub);
-      });
-      [5, 9].forEach(b => { ht(b, 20); ht(b + 1, 38); ht(b + 2, 18); });
-      ht(8, 10);
+      const drawTiles = (list, b0) => {
+        list.forEach((t, i) => {
+          const base = b0 + Math.floor(i / 4) * 4, c1 = 1 + (i % 4) * 3, c2 = c1 + 2;
+          span(base, c1, c2, t.lab.toUpperCase(), t.warn ? ST.wLab : ST.tLab);
+          span(base + 1, c1, c2, t.v, t.warn ? warnOf(t.st) : t.st);
+          span(base + 2, c1, c2, t.sub, t.warn ? ST.wSub : ST.tSub);
+        });
+        for (let b = b0; b < b0 + Math.ceil(list.length / 4) * 4; b += 4) { ht(b, 20); ht(b + 1, 38); ht(b + 2, 18); ht(b + 3, 10); }
+      };
+      drawTiles(tiles, 5);
       ht(12, 14);
-      span(13, 1, 12, "Graphiques", ST.sect); ht(13, 22);
-      const chartTop = 14, chartRows = 18;
+      let OFF = 0;
+      if (hTiles) { span(13, 1, 12, "Prévention, sécurité & environnement", ST.sect); ht(13, 22); ht(14, 8); drawTiles(hTiles, 15); const endRow = 15 + Math.ceil(hTiles.length / 4) * 4; ht(endRow - 1, 14); OFF = endRow - 13; }
+      span(13 + OFF, 1, 12, "Graphiques", ST.sect); ht(13 + OFF, 22);
+      const chartTop = 14 + OFF, chartRows = 18;
       for (let r = chartTop; r < chartTop + chartRows; r++) ht(r, 18);
       // Tableau par entreprise
       let r = chartTop + chartRows + 1;
@@ -1315,11 +1804,145 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
       // chart to-col "−1" → fin de la colonne G : on ancre à la colonne H sans décalage
       dDraw.forEach(it => { if (it.kind === "chart" && it.to[1] < 0) it.to = [it.to[0], 0, it.to[2]]; });
 
+
+      // ================= Titres et habilitations =================
+      const tRows = [
+        { cells: [[`Titres et habilitations — ${site || "Chantier"}`, ST.title]], ht: 24 },
+        { cells: [[`${periodLabel} · état à la dernière présence de chaque intervenant · exporté le ${exported}`, ST.sub]] },
+        { cells: [] },
+        { cells: ["Nom", "Prénom", "Société", "Type", "Titre / catégories", "Valable jusqu'au", "Autorisation de conduite", "Autorisation jusqu'au", "État à la dernière présence", "Dernière présence"].map(h => [h, ST.head]), ht: 28 }
+      ];
+      const lastSeen = {};
+      rows.forEach(r => { if (!lastSeen[r.personKey] || r.date > lastSeen[r.personKey].date) lastSeen[r.personKey] = r; });
+      const stOf = (fin, ref) => { if (!fin) return "Valide"; const e = fromKey(fin); e.setHours(23, 59, 59, 999); const d = (e.getTime() - ref) / 86400000; return d < 0 ? "Expiré" : d <= 60 ? "Expire sous 60 jours" : "Valide"; };
+      const worst = (...a) => ["Expiré", "Autorisation manquante", "Expire sous 60 jours"].find(x => a.includes(x)) || "Valide";
+      let tExp = 0;
+      Object.values(lastSeen).sort((a, b) => a.societe.localeCompare(b.societe) || a.nom.localeCompare(b.nom)).forEach(r => {
+        const p = byId[r.personKey] || {}, ref = fromKey(r.date).getTime() + 43200000, seen = [fromKey(r.date), ST.date];
+        const base = [[r.nom, ST.text], [r.prenom, ST.text], [r.societe, ST.text]];
+        if (!p.titresMaj) { tRows.push({ cells: [...base, ["—", ST.num], ["Titres non renseignés", ST.warn], ["", ST.num], ["", ST.num], ["", ST.num], ["À vérifier", ST.warn], seen] }); return; }
+        (p.titres || []).forEach(t => {
+          let st;
+          if (t.t === "hab") {
+            st = stOf(t.fin, ref);
+            tRows.push({ cells: [...base, ["Habilitation électrique", ST.text], [t.lib, ST.text], t.fin ? [fromKey(t.fin), ST.date] : ["Non indiquée", ST.num], ["", ST.num], ["", ST.num], [st, st === "Valide" ? ST.num : ST.warn], seen] });
+          } else {
+            const aut = t.auto !== false;
+            st = worst(stOf(t.fin, ref), aut ? stOf(p.autoFin, ref) : "", aut ? "" : "Autorisation manquante");
+            tRows.push({ cells: [...base, ["Conduite d'engins", ST.text], [t.t === "engin" ? `${t.lib} (sans CACES)` : `CACES ${t.lib}`, ST.text],
+              t.fin ? [fromKey(t.fin), ST.date] : ["—", ST.num], aut ? ["Oui", ST.num] : ["Non", ST.warn],
+              aut ? (p.autoFin ? [fromKey(p.autoFin), ST.date] : ["Non indiquée", ST.num]) : ["", ST.num], [st, st === "Valide" ? ST.num : ST.warn], seen] });
+          }
+          if (st === "Expiré") tExp++;
+        });
+        tRows.push({ cells: [...base, ["AIPR", ST.text], [p.aipr ? "Oui" : "Non", ST.num], ["", ST.num], ["", ST.num], ["", ST.num], ["", ST.num], seen] });
+      });
+      if (tRows.length === 4) tRows.push({ cells: [["Aucun intervenant sur la période.", ST.text]] });
+      const tLast = tRows.length;
+      // ================= Onglet Prévention et environnement =================
+      let pSheet = null;
+      if (hz) {
+        const DEV = { matiere: "Valorisation matière", energie: "Valorisation énergétique", elimination: "Élimination" };
+        const P = [], pm = [], pDraw = [];
+        const pput = (r, c, v, st) => { while (P.length <= r) P.push({ cells: [] }); const row = P[r]; while (row.cells.length <= c) row.cells.push(["", 0]); row.cells[c] = [v, st]; };
+        const pht = (r, h) => { while (P.length <= r) P.push({ cells: [] }); P[r].ht = h; };
+        const pspan = (r, c1, c2, v, st) => { for (let c = c1; c <= c2; c++) pput(r, c, c === c1 ? v : "", st); if (c2 > c1) pm.push(`${colL(c1)}${r + 1}:${colL(c2)}${r + 1}`); };
+        const pCols = [2, 11, 24, 15, 20, 12, 12, 13, 14, 22, 24, 11];
+        pspan(0, 1, logoMedia.length > 2 ? 6 : logoMedia.length ? 8 : 11, `Prévention & environnement — ${site || "Chantier"}`, ST.dTitle); pht(0, 48);
+        pspan(1, 1, 11, `${periodLabel} · ${hz.qhs.length} quart(s) d'heure sécu · ${hz.levs.length} enlèvement(s) de déchets · exporté le ${exported}`, ST.sub);
+        let r = 3;
+        // Quarts d'heure sécurité
+        pspan(r, 1, 11, "Quarts d'heure sécurité", ST.sect); pht(r, 22); r++;
+        ["Date", "Thème", "Heure", "Animateur", "Émargement", "Présents sur site", "Émargés", "Participation"].forEach((h, i) => pput(r, 1 + i, h, ST.head));
+        pspan(r, 9, 11, "Présents non émargés (à sensibiliser)", ST.head); pht(r, 30); r++;
+        hz.qhs.forEach(q => {
+          const n = Object.keys(q.part).length, abs = q.presents.filter(p => !q.part[p.k]).map(p => `${p.prenom} ${p.nom} (${p.societe})`);
+          pput(r, 1, fromKey(q.date), ST.date); pput(r, 2, q.theme, ST.text); pput(r, 3, hhmm(q.ts), ST.num); pput(r, 4, q.anim, ST.text);
+          pput(r, 5, q.mode === "sig" ? "Signature" : "Appui", ST.num); pput(r, 6, q.presents.length, ST.num); pput(r, 7, n, ST.num);
+          pput(r, 8, q.presents.length ? n / q.presents.length : 0, ST.pct);
+          pspan(r, 9, 11, abs.length ? abs.join(", ") : "—", abs.length ? ST.text : ST.num); pht(r, abs.length > 2 ? 30 : 18); r++;
+        });
+        if (!hz.qhs.length) { pspan(r, 1, 11, "Aucun quart d'heure sécu enregistré sur la période.", ST.plain); r++; }
+        r++;
+        // Levées de bennes
+        pspan(r, 1, 11, "Enlèvements de déchets", ST.sect); pht(r, 22); r++;
+        ["Date", "Enlèvement", "Catégorie", "Prestataire", "N° de bordereau", "Tonnage (t)", "Statut", "Détail des flux (t)", "Devenir", "N° BSD", "BSD soldé"].forEach((h, i) => pput(r, 1 + i, h, ST.head)); pht(r, 30); r++;
+        const frt = v => (Math.round(v * 100) / 100).toString().replace(".", ",");
+        hz.levs.forEach(l => {
+          const st = !l.needs ? "Sans pesée" : l.tonnes != null ? "Pesée reçue" : "Pesée en attente";
+          pput(r, 1, fromKey(l.date), ST.date); pput(r, 2, l.lab, ST.text); pput(r, 3, l.dd ? "Dangereux" : "Non dangereux", l.dd ? ST.warn : ST.num);
+          pput(r, 4, l.presta, ST.text); pput(r, 5, l.bon || "", l.type === "4flux" && !l.bon ? ST.warn : ST.num);
+          pput(r, 6, l.tonnes != null ? l.tonnes : "", ST.dec2); pput(r, 7, st, st === "Pesée en attente" ? ST.warn : ST.num);
+          pput(r, 8, l.type === "4flux" && l.flux ? Object.entries(l.flux).map(([f, t]) => `${f} ${frt(t)}`).join(" · ") : "", ST.text);
+          pput(r, 9, l.tonnes != null || !l.needs ? DEV[(l.items[0] || {}).devenir] || "" : "", ST.text); pput(r, 10, l.bsd || "", ST.num);
+          pput(r, 11, l.bsd ? (l.bsdSolde ? "Oui" : "Non") : "", l.bsd && !l.bsdSolde ? ST.warn : ST.num); pht(r, l.type === "4flux" && l.flux ? 32 : 18); r++;
+        });
+        if (!hz.levs.length) { pspan(r, 1, 11, "Aucun enlèvement de déchets enregistré sur la période.", ST.plain); r++; }
+        r++;
+        // Synthèse par filière
+        pspan(r, 1, 11, "Synthèse par filière", ST.sect); pht(r, 22); r++;
+        ["Catégorie", "Filière", "Enlèvements", "Non pesé", "Tonnes pesées", "Tonnes valorisées", "Valorisation", "Pesées manquantes"].forEach((h, i) => pput(r, 1 + i, h, ST.head)); pht(r, 30); r++;
+        const fil = {};
+        hz.items.forEach(x => { const f = fil[x.filiere] || (fil[x.filiere] = { k: x.filiere, dd: x.dd, n: 0, np: 0, t: 0, v: 0, miss: 0 });
+          f.n++; if (!x.needs) f.np++; else if (x.t != null) { f.t += x.t; if (x.devenir !== "elimination") f.v += x.t; } else f.miss++; });
+        const fl = Object.values(fil).sort((a, b) => b.t - a.t || a.k.localeCompare(b.k));
+        const fFirst = r;
+        fl.forEach(f => {
+          pput(r, 1, f.dd ? "Dangereux" : "Non dangereux", f.dd ? ST.warn : ST.num); pput(r, 2, f.k, ST.plain); pput(r, 3, f.n, ST.num); pput(r, 4, f.np ? "Oui" : "", ST.num);
+          if (f.np && !f.t) { pput(r, 5, "non pesé", ST.num); pput(r, 6, "", ST.num); pput(r, 7, "", ST.num); }
+          else { pput(r, 5, Math.round(f.t * 100) / 100, ST.dec2); pput(r, 6, Math.round(f.v * 100) / 100, ST.dec2); pput(r, 7, f.t ? f.v / f.t : 0, ST.pct); }
+          pput(r, 8, f.miss, f.miss ? ST.warn : ST.num); pht(r, 18); r++;
+        });
+        const fLast = r - 1;
+        pput(r, 1, "", ST.totT); pput(r, 2, "TOTAL", ST.totT); pput(r, 3, hz.levs.length, ST.totN); pput(r, 4, "", ST.totN);
+        pput(r, 5, r1(hz.tonnes), ST.totD); pput(r, 6, r1(hz.valo), ST.totD); pput(r, 7, hz.tonnes ? hz.valo / hz.tonnes : 0, ST.pct);
+        pput(r, 8, hz.levs.filter(l => l.needs && l.tonnes == null).length, ST.totN); pht(r, 20); r += 2;
+        if (fl.some(f => f.t > 0)) {
+          pspan(r, 1, 11, "Graphique", ST.sect); pht(r, 22); r++;
+          const cTop = r; for (let i = 0; i < 16; i++) pht(cTop + i, 18);
+          const SN2 = "'Prévention et environnement'";
+          charts.push(chartXml({ dir: "bar", title: "Tonnes pesées par filière", serName: "Tonnes",
+            catRef: `${SN2}!$C$${fFirst + 1}:$C$${fLast + 1}`, valRef: `${SN2}!$F$${fFirst + 1}:$F$${fLast + 1}`,
+            cats: fl.map(f => f.k), vals: fl.map(f => Math.round(f.t * 100) / 100), color: "1E8A7C", fmt: "0.0" }));
+          pDraw.push({ kind: "chart", rid: null, chart: charts.length, name: "Tonnes par filière", from: [1, 0, cTop], to: [9, 0, cTop + 16] });
+        }
+        if (logoMedia.length) pDraw.push(...logoItems(pCols.reduce((a, w) => a + colPx(w), 0) - 6, 4, 54, logoMedia.length > 2 ? 110 : 170));
+        pSheet = { name: "Prévention et environnement", xml: sheetXml({ rows: P, cols: pCols, merges: pm, grid: false, drawing: pDraw.length > 0 }), draw: pDraw };
+      }
+
+
+      // ================= Onglet Événements =================
+      let eSheet = null;
+      if (hz && hz.ev) {
+        const ev = hz.ev, LAB = Object.fromEntries(ev.cats);
+        const E = [
+          { cells: [[`Événements HSE — ${site || "Chantier"}`, ST.title]], ht: 24 },
+          { cells: [[`${periodLabel} · ${ev.list.length} événement(s) · ${ev.sansAT ?? 0} jour(s) sans accident avec arrêt · exporté le ${exported}`, ST.sub]] },
+          { cells: [] },
+          { cells: ["Date", "Heure", "Catégorie", "Société", "Ce qui s'est passé", "Jours d'arrêt"].map(h => [h, ST.head]), ht: 28 }
+        ];
+        ev.list.slice().sort((a, b) => a.ts - b.ts).forEach(e => {
+          const bad = e.cat === "aaa" || e.cat === "asa" || e.cat === "env";
+          E.push({ cells: [[fromKey(e.date), ST.date], [hhmm(e.ts), ST.num], [LAB[e.cat], bad ? ST.warn : ST.text], [e.societe, ST.text], [e.desc, ST.text],
+            e.cat === "aaa" ? (e.jours == null ? ["À compléter", ST.warn] : [e.jours, ST.num]) : ["", ST.num]] });
+        });
+        if (!ev.list.length) E.push({ cells: [["Aucun événement déclaré sur la période.", ST.text]] });
+        const eLast = E.length;
+        E.push({ cells: [] }, { cells: [["Nombre par catégorie", ST.sect]], ht: 22 }, { cells: [["Catégorie", ST.head], ["", ST.head], ["Nombre", ST.head]] });
+        const cStart = E.length;
+        ev.cats.forEach(([c, t]) => { const n = ev.list.filter(e => e.cat === c).length; E.push({ cells: [[t, ST.plain], ["", ST.plain], [n, n && (c === "aaa" || c === "asa" || c === "env") ? ST.warn : ST.num]] }); });
+        E.push({ cells: [["TOTAL", ST.totT], ["", ST.totT], [ev.list.length, ST.totN]] });
+        const em = ["A1:F1", "A2:F2", `A${cStart - 1}:C${cStart - 1}`, ...ev.cats.map((_, i) => `A${cStart + 1 + i}:B${cStart + 1 + i}`), `A${E.length}:B${E.length}`];
+        eSheet = { name: "Événements", xml: sheetXml({ rows: E, cols: [12, 9, 26, 18, 60, 13], freezeRow: 4, filter: `A4:F${Math.max(eLast, 4)}`, merges: em }), draw: [] };
+      }
       // ================= Assemblage =================
       const sheets = [
-        { name: "Tableau de bord", xml: sheetXml({ rows: D, cols: dCols, merges, selected: true, grid: false, drawing: dDraw.length > 0, scale: 76, breakAfter: chartTop + chartRows }), draw: dDraw },
+        { name: "Tableau de bord", xml: sheetXml({ rows: D, cols: dCols, merges, selected: true, grid: false, drawing: dDraw.length > 0, scale: hTiles ? 62 : 76, breakAfter: chartTop + chartRows }), draw: dDraw },
+        ...(pSheet ? [pSheet] : []),
+        ...(eSheet ? [eSheet] : []),
         { name: "Historique", xml: sheetXml({ rows: hRows, cols: hCols, freezeRow: 4, filter: `A4:N${Math.max(hLast, 4)}`, drawing: hDraw.length > 0, merges: ["A1:N1", "A2:N2"] }), draw: hDraw },
-        { name: "Synthèse sociétés", xml: sheetXml({ rows: syn, cols: [12, 24, 11, 12, 14, 17, 18], freezeRow: 1, filter: `A1:G${dayEnd}` }), draw: [] }
+        { name: "Synthèse sociétés", xml: sheetXml({ rows: syn, cols: [12, 24, 11, 12, 14, 17, 18], freezeRow: 1, filter: `A1:G${dayEnd}` }), draw: [] },
+        { name: "Titres et habilitations", xml: sheetXml({ rows: tRows, cols: [18, 15, 20, 22, 30, 14, 14, 14, 24, 14], freezeRow: 4, filter: `A4:J${Math.max(tLast, 4)}`, merges: ["A1:J1", "A2:J2"] }), draw: [] }
       ];
       const files = [], ct = [];
       let drawN = 0;
@@ -1643,7 +2266,9 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     const m = selMonth(), rows = await fetchMonths([m]);
     if (!rows.length) return null;
     const xlsx = { name: `tableau_de_bord_${safeName()}_${m}.xlsx`, type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      data: XLSXW.build({ site: S.site, periodLabel: monthLabel(m), rows, helpers: { fromKey, hhmm, byId: S.byId, dayKey }, month: m, logos: [S.logos.entreprise, S.logos.partenaire, S.logos.client] }) };
+      data: XLSXW.build({ site: S.site, periodLabel: monthLabel(m), rows, helpers: { fromKey, hhmm, byId: S.byId, dayKey }, month: m, logos: [S.logos.entreprise, S.logos.partenaire, S.logos.client],
+        hse: { qhs: S.qhs.filter(q => q.date.slice(0, 7) === m), freq: QH_FREQ, ev: await evtReport(m),
+          levees: S.levees.filter(l => l.date.slice(0, 7) === m).map(l => ({ ...l, lab: levLab(l), type: levType(l), needs: needsPesee(l), items: levItems(l) })) } }) };
     return { xlsx };
   }
   function backupFile() {
@@ -1659,10 +2284,11 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
   async function openSend(kind, evening) {
     if (evening && S.view !== S.today) setView(S.today);
     pending = null; $("shMsg").textContent = ""; $("shGo").disabled = true; $("shGo").textContent = "Préparation…";
-    const titles = { day: evening ? "Envoi du soir" : "Envoyer la journée", month: "Envoyer le mois", backup: "Envoyer la sauvegarde" };
+    const titles = { day: evening ? "Envoi du soir" : "Envoyer la journée", month: "Envoyer le mois", backup: "Envoyer la sauvegarde", qh: "Envoyer le ¼ h sécu" };
     $("tShare").textContent = titles[kind];
     $("shWhat").textContent = kind === "day" ? `Feuille de présence signée du ${longDate(fromKey(S.view))} (PDF).`
       : kind === "month" ? `Tableau de bord du mois : ${monthLabel(selMonth())}.`
+      : kind === "qh" ? `Feuille d'émargement du quart d'heure sécu du ${longDate(fromKey(curQh.date))} (PDF).`
       : "Tout le registre de la tablette, pour le mettre à l'abri. À garder dans ta boîte mail.";
     $("dlgShare").showModal();
     try {
@@ -1679,7 +2305,8 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
           pending = { kind, share: null, extra: null, download: fs.xlsx };
           $("shWhat").textContent += " Android ne permet pas de joindre un Excel automatiquement : il sera enregistré dans Téléchargements, puis Gmail s'ouvrira pour que tu l'ajoutes avec le trombone 📎.";
         }
-      } else pending = { kind, share: backupFile(), extra: null };
+      } else if (kind === "qh") pending = { kind, share: { name: `quart_heure_secu_${safeName()}_${curQh.date}.pdf`, data: await buildQhPdf(curQh), type: "application/pdf" }, extra: null };
+      else pending = { kind, share: backupFile(), extra: null };
     } catch (err) { console.error(err); $("shGo").textContent = "Préparation impossible"; return; }
     $("shGo").disabled = false; $("shGo").textContent = pending && pending.download ? "Enregistrer et ouvrir Gmail" : "Envoyer";
   }
@@ -1795,6 +2422,384 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
   }));
   document.querySelectorAll("[data-logodel]").forEach(b => b.addEventListener("click", () => saveLogos({ ...S.logos, [b.dataset.logodel]: null })));
 
+  // ================= Espace conducteur : quarts d'heure sécu, levées de bennes, BSD =================
+  // Ce qui part du chantier : benne 4 flux, bac tout-venant 240 L, câbles stockés puis envoyés en recyclage, déchets dangereux (si besoin)
+  const LEV_TYPES = [
+    ["4flux", "Benne 4 flux", "bois · métal · plastique · carton"],
+    ["tv", "Bac tout-venant 240 L", "collecte du bac, sans pesée"],
+    ["cables", "Câbles en recyclage", "départ du stock de câbles"],
+    ["dd", "Déchets dangereux", "avec BSD Trackdéchets"]
+  ];
+  const LEV_LAB = Object.fromEntries(LEV_TYPES.map(t => [t[0], t[1]]));
+  const FLUX4 = ["Bois", "Métal", "Plastique", "Carton"];
+  const FILIERES = [
+    { k: "DEEE", dd: true, dens: .2, dev: "matiere" },
+    { k: "Huiles", dd: true, dens: .9, dev: "energie" },
+    { k: "Aérosols / pots de peinture", dd: true, dens: .2, dev: "elimination" },
+    { k: "Chiffons et emballages souillés", dd: true, dens: .1, dev: "energie" },
+    { k: "Terres polluées", dd: true, dens: 1.5, dev: "elimination" }
+  ];
+  const levType = l => l.type || "4flux";
+  const needsPesee = l => levType(l) !== "tv";
+  const levLab = l => levType(l) === "dd" ? l.filiere : levType(l) === "tv" ? `${LEV_LAB.tv} × ${l.nb || 1}` : LEV_LAB[levType(l)];
+  // Détail par filière (pour le rapport) : la benne 4 flux compte pour 4 filières
+  const levItems = l => {
+    const t = levType(l);
+    if (t === "4flux") return FLUX4.map(f => ({ filiere: f, dd: false, t: l.flux ? (l.flux[f] ?? 0) : null, devenir: "matiere", needs: true }));
+    if (t === "tv") return [{ filiere: "Tout-venant (bac 240 L)", dd: false, t: null, devenir: "elimination", needs: false }];
+    if (t === "cables") return [{ filiere: "Câbles", dd: false, t: l.tonnes, devenir: "matiere", needs: true }];
+    return [{ filiere: l.filiere, dd: true, t: l.tonnes, devenir: l.devenir || (FIL[l.filiere] || {}).dev || "elimination", needs: true }];
+  };
+  const FIL = Object.fromEntries(FILIERES.map(f => [f.k, f]));
+  const DEVENIR = { matiere: "Valorisation matière", energie: "Valorisation énergétique", elimination: "Élimination (enfouissement)" };
+  const THEMES = ["Risque électrique", "Travail en hauteur", "Levage", "Co-activité", "Chaleur / froid", "Rangement / propreté", "EPI", "Circulation des engins", "Tri des déchets"];
+  const QH_FREQ = 1;            // objectif : au moins 1 quart d'heure sécu par mois (on peut en faire plus)
+  const HSE_CODE = "1909";      // code du conducteur / responsable de site
+  S.qhs = []; S.levees = [];
+  let hseUntil = 0;
+  const fmtT = v => (Math.round(v * 100) / 100).toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+  const shortD = k => fromKey(k).toLocaleDateString("fr-FR", { weekday: "short", day: "2-digit", month: "2-digit" });
+  const monday = k => { const d = fromKey(k); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dayKey(d); };
+  const pressOne = (box, btn) => box.querySelectorAll("[aria-pressed]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  const pressed = box => box.querySelector('[aria-pressed="true"]');
+
+  // ---- Accès protégé par code
+  function openHse() {
+    if (Date.now() < hseUntil) { paintHse(); $("dlgHse").showModal(); return; }
+    $("pinInput").value = ""; $("pinMsg").textContent = ""; $("dlgPin").showModal(); setTimeout(() => $("pinInput").focus(), 50);
+  }
+  $("hseOpen").addEventListener("click", () => { $("dlgLogos").close(); openHse(); });
+  let pinNext = null;
+  function askCode(next) {
+    if (Date.now() < hseUntil) { next(); return; }
+    pinNext = next; $("tPin").textContent = "Code du responsable de site";
+    $("pinInput").value = ""; $("pinMsg").textContent = ""; $("dlgPin").showModal(); setTimeout(() => $("pinInput").focus(), 50);
+  }
+  $("dlgPin").addEventListener("close", () => { pinNext = null; $("tPin").textContent = "Espace conducteur"; });
+  $("formPin").addEventListener("submit", e => {
+    e.preventDefault();
+    if ($("pinInput").value !== HSE_CODE) { $("pinMsg").textContent = "Code incorrect."; $("pinInput").value = ""; return; }
+    hseUntil = Date.now() + 15 * 60000;
+    const next = pinNext; $("dlgPin").close();
+    if (next) next(); else { paintHse(); $("dlgHse").showModal(); }
+  });
+  $("hLock").addEventListener("click", () => { hseUntil = 0; $("dlgHse").close(); toast("Espace conducteur verrouillé."); });
+
+  // ---- Tableau de bord de l'espace conducteur
+  function monthHse(m) {
+    const qhs = S.qhs.filter(q => q.date.slice(0, 7) === m), levs = S.levees.filter(l => l.date.slice(0, 7) === m);
+    const pres = qhs.reduce((t, q) => t + q.presents.length, 0), em = qhs.reduce((t, q) => t + Object.keys(q.part).length, 0);
+    return { qhs, levs, pres, em };
+  }
+  function paintHse() {
+    const m = S.today.slice(0, 7), h = monthHse(m);
+    // semaines écoulées du mois (jusqu'à aujourd'hui)
+    const prevus = QH_FREQ;
+    const pend = S.levees.filter(l => needsPesee(l) && l.tonnes == null), bsd = S.levees.filter(l => l.bsd && !l.bsdSolde);
+    const k = (v, lab, warn) => el("div", { class: "hk" + (warn ? " warn" : "") }, el("b", { text: v }), el("span", { text: lab }));
+    paintEvts();
+    $("hseKpis").replaceChildren(
+      k(String(h.qhs.length), `¼ h sécu ce mois (objectif ≥ ${prevus})`, h.qhs.length < prevus),
+      k(h.pres ? Math.round(h.em / h.pres * 100) + " %" : "—", "Participation"),
+      k(String(pend.length), "Pesées en attente", pend.length > 0),
+      k(String(bsd.length), "BSD à solder", bsd.length > 0),
+      k(String(S.evts.filter(e => e.date.slice(0, 7) === m).length), "Événements ce mois"),
+      k(joursSansAT(S.today) == null ? "—" : String(joursSansAT(S.today)), "Jours sans accident avec arrêt"));
+    const none = t => el("div", { class: "hnone", text: t });
+    $("hPending").replaceChildren(...(pend.length ? pend.sort((a, b) => a.ts - b.ts).map(l => el("button", { class: "hitem pend", type: "button", onclick: () => openPes(l) },
+      el("div", { class: "who" }, el("div", { class: "n", text: levLab(l) }), el("div", { class: "s", text: `Enlèvement du ${shortD(l.date)} · ${l.presta}${l.bon ? " · bordereau " + l.bon : ""}` })),
+      el("span", { class: "pill warn", text: "Saisir le tonnage" }))) : [none("Aucune : tous les tickets de pesée sont saisis.")]));
+    $("hBsd").replaceChildren(...(bsd.length ? bsd.map(l => el("div", { class: "hitem" },
+      el("div", { class: "who" }, el("div", { class: "n", text: l.bsd }), el("div", { class: "s", text: `${l.filiere} · levée du ${shortD(l.date)}` })),
+      el("button", { class: "btn primary", type: "button", text: "Traitement reçu : soldé", onclick: async () => { await S.db.doc("levees/" + l.id).update({ bsdSolde: Date.now() }); toast("BSD soldé."); } }))) : [none("Aucun BSD en attente.")]));
+    $("hQhList").replaceChildren(...(S.qhs.length ? S.qhs.slice().sort((a, b) => b.ts - a.ts).slice(0, 6).map(q => {
+      const n = Object.keys(q.part).length;
+      return el("button", { class: "hitem", type: "button", onclick: () => openQhDet(q) },
+        el("div", { class: "who" }, el("div", { class: "n", text: q.theme }), el("div", { class: "s", text: `${shortD(q.date)} à ${hhmm(q.ts)} · ${q.anim} · ${q.mode === "sig" ? "signatures" : "appui"}` })),
+        el("span", { class: "pill on", text: `${n}/${q.presents.length}` }));
+    }) : [none("Aucun quart d'heure enregistré.")]));
+    $("hLevList").replaceChildren(...(S.levees.length ? S.levees.slice().sort((a, b) => b.ts - a.ts).slice(0, 6).map(l => el("button", { class: "hitem", type: "button", onclick: () => openPes(l) },
+      el("div", { class: "who" }, el("div", { class: "n", text: levLab(l) }), el("div", { class: "s", text: `${shortD(l.date)} · ${l.presta}${l.bon ? " · bordereau " + l.bon : ""}${l.bsd ? " · " + l.bsd : ""}` })),
+      !needsPesee(l) ? el("span", { class: "pill", text: "sans pesée" }) : l.tonnes == null ? el("span", { class: "pill warn", text: "En attente" }) : el("span", { class: "pill on", text: fmtT(l.tonnes) + " t" }))) : [none("Aucun enlèvement enregistré.")]));
+  }
+  $("hNewQh").addEventListener("click", openQh);
+  $("hNewLev").addEventListener("click", openLev);
+
+  // ---- Quart d'heure sécurité
+  const padQh = makePad("padQh"), padSigP = makePad("padSigP");
+  $("qhClear").addEventListener("click", () => padQh.clear());
+  $("sigPClear").addEventListener("click", () => padSigP.clear());
+  let qh = null; // { ts, presents:[{k,nom,prenom,societe}], part:{k:{t,sig}}, mode }
+  THEMES.forEach(t => $("qhThemes").append(el("button", { class: "qchip", type: "button", "aria-pressed": "false", text: t, onclick: e => { pressOne($("qhThemes"), e.currentTarget); $("qhTheme").value = t; } })));
+  [].forEach(b => b.addEventListener("click", () => {
+    if (!qh) return; qh.mode = b.dataset.mode; pressOne(b.parentElement, b);
+    if (qh.mode === "tap") Object.values(qh.part).forEach(p => p.sig = null); else qh.part = {};
+    paintQhPeople();
+  }));
+  function openQh() {
+    const now = Date.now();
+    const onSite = S.todayRows.filter(r => !r.td && !openSortie(r));
+    const seen = new Set();
+    const presents = onSite.filter(r => !seen.has(r.personKey) && seen.add(r.personKey)).map(r => ({ k: r.personKey, nom: r.nom, prenom: r.prenom, societe: r.societe }))
+      .sort((a, b) => a.societe.localeCompare(b.societe) || a.nom.localeCompare(b.nom));
+    qh = { ts: now, presents, part: {}, mode: "sig" };
+    $("qhTime").textContent = hhmm(now); $("qhDate").textContent = longDate(new Date(now));
+    $("qhTheme").value = ""; $("qhAnim").value = ""; $("qhMsg").textContent = "";
+    $("qhThemes").querySelectorAll(".qchip").forEach(b => b.setAttribute("aria-pressed", "false"));
+    paintQhPeople();
+    $("dlgQh").showModal(); padQh.size(); padQh.clear();
+  }
+  function paintQhPeople() {
+    const n = Object.keys(qh.part).length;
+    $("qhPeopleLbl").textContent = qh.presents.length
+      ? `Présents sur site : ${qh.presents.length} · émargés : ${n} — ${qh.mode === "tap" ? "touche chaque participant" : "touche un nom pour le faire signer"}`
+      : "Personne n'est pointé sur site en ce moment.";
+    $("qhPeople").replaceChildren(...qh.presents.map(p => {
+      const got = qh.part[p.k];
+      return el("button", { class: "tog", type: "button", "aria-pressed": String(!!got), onclick: () => {
+          if (qh.mode === "tap") { if (got) delete qh.part[p.k]; else qh.part[p.k] = { t: Date.now(), sig: null }; paintQhPeople(); }
+          else openSigP(p);
+        } },
+        el("span", { class: "box", text: "✓" }),
+        el("span", {}, el("b", { text: `${p.nom} ${p.prenom}` }), el("br"), el("small", { text: p.societe })),
+        got && got.sig ? el("img", { src: got.sig, alt: "Signature" }) : null);
+    }));
+  }
+  let sigFor = null;
+  function openSigP(p) {
+    sigFor = p; $("sigPWho").textContent = `${p.prenom} ${p.nom} · ${p.societe}`; $("sigPMsg").textContent = "";
+    $("dlgSigP").showModal(); padSigP.size(); padSigP.clear();
+  }
+  $("formSigP").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!padSigP.signed) { $("sigPMsg").textContent = "Signature manquante."; return; }
+    qh.part[sigFor.k] = { t: Date.now(), sig: padSigP.image() }; $("dlgSigP").close(); paintQhPeople();
+  });
+  $("formQh").addEventListener("submit", async e => {
+    e.preventDefault();
+    const theme = $("qhTheme").value.trim(), anim = capFirst($("qhAnim").value);
+    if (!theme) { $("qhMsg").textContent = "Choisis ou écris un thème."; return; }
+    if (!anim) { $("qhMsg").textContent = "Indique le nom de l'animateur."; return; }
+    if (!Object.keys(qh.part).length) { $("qhMsg").textContent = "Aucun participant émargé."; return; }
+    if (!padQh.signed) { $("qhMsg").textContent = "Signature de l'animateur manquante."; return; }
+    await S.db.collection("qhs").add({ date: dayKey(new Date(qh.ts)), ts: qh.ts, theme, anim, sigAnim: padQh.image(), mode: qh.mode, presents: qh.presents, part: qh.part });
+    $("dlgQh").close(); paintHse();
+    toast(`Quart d'heure enregistré : ${Object.keys(qh.part).length} participant(s) sur ${qh.presents.length}.`);
+  });
+  let curQh = null;
+  function openQhDet(q) {
+    curQh = q;
+    const n = Object.keys(q.part).length, abs = q.presents.filter(p => !q.part[p.k]);
+    $("tQhDet").textContent = "¼ h sécu · " + shortD(q.date);
+    $("qdBody").replaceChildren(
+      el("div", { class: "who" }, el("div", { class: "n", text: q.theme, style: "font-size:20px" }),
+        el("div", { class: "s", text: `${longDate(fromKey(q.date))} à ${hhmm(q.ts)} · animé par ${q.anim}` }),
+        el("div", { class: "s", text: `Émargement ${q.mode === "sig" ? "par signature" : "par appui sur le nom"} · ${n} sur ${q.presents.length} présents (${q.presents.length ? Math.round(n / q.presents.length * 100) : 0} %)` })),
+      el("b", { text: "Émargés" }),
+      ...q.presents.filter(p => q.part[p.k]).map(p => el("div", { class: "hitem" }, el("div", { class: "who" }, el("div", { class: "n", text: `${p.nom} ${p.prenom}` }), el("div", { class: "s", text: p.societe })),
+        q.part[p.k].sig ? el("img", { src: q.part[p.k].sig, alt: "Signature", style: "height:32px;background:#fff" }) : el("span", { class: "pill on", text: hhmm(q.part[p.k].t) }))),
+      el("b", { text: abs.length ? `Non émargés (${abs.length}) : à sensibiliser` : "Tous les présents ont émargé" }),
+      ...abs.map(p => el("div", { class: "hitem pend" }, el("div", { class: "who" }, el("div", { class: "n", text: `${p.nom} ${p.prenom}` }), el("div", { class: "s", text: p.societe })))));
+    $("dlgQhDet").showModal();
+  }
+  $("qdSend").addEventListener("click", () => { $("dlgQhDet").close(); $("dlgHse").close(); openSend("qh"); });
+
+  // ---- PDF d'émargement du quart d'heure (A4 portrait)
+  async function buildQhPdf(q) {
+    const W = 595, H = 842, M = 36, images = [], pages = [];
+    const txt = (x, y, t, sz = 10, bold = false, gray = 0) => `BT /${bold ? "F2" : "F1"} ${sz} Tf ${gray} g ${x.toFixed(1)} ${(H - y).toFixed(1)} Td (${PDFW.enc(t)}) Tj ET\n`;
+    const rect = (x, y, w, h, fill) => `${fill ? `${fill} g ` : ""}${x.toFixed(1)} ${(H - y - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re ${fill ? "f" : "S"}\n`;
+    const img = async (src, x, y, bw, bh, pg) => { const im = await PDFW.jpeg(src, 420); if (!im) return; images.push(im); const n = images.length - 1; pg.imgs.push(n);
+      const k = Math.min(bw / im.w, bh / im.h), iw = im.w * k, ih = im.h * k;
+      pg.ops += `q ${iw.toFixed(1)} 0 0 ${ih.toFixed(1)} ${(x + (bw - iw) / 2).toFixed(1)} ${(H - y - (bh + ih) / 2).toFixed(1)} cm /Im${n} Do Q\n`; };
+    const n = Object.keys(q.part).length, abs = q.presents.filter(p => !q.part[p.k]);
+    const cols = [["#", 22], ["Nom", 120], ["Prénom", 100], ["Société", 120], [q.mode === "sig" ? "Signature" : "Émargement", 161]];
+    const ROW = q.mode === "sig" ? 34 : 22;
+    const newPage = async first => {
+      const pg = { ops: "0.6 G 0.5 w\n", imgs: [] }; pages.push(pg);
+      const logos = [S.logos.entreprise, S.logos.partenaire, S.logos.client].filter(Boolean);
+      let lx = W - M; for (const src of logos.reverse()) { await img(src, lx - 80, M - 4, 80, 32, pg); lx -= 88; }
+      pg.ops += txt(M, M + 16, "QUART D'HEURE SÉCURITÉ", 17, true);
+      pg.ops += txt(M, M + 34, PDFW.fit(`${S.site || "Chantier"} · ${longDate(fromKey(q.date))} à ${hhmm(q.ts)}`, W - 2 * M - 200, 10), 10, false, .3);
+      let y = M + 52;
+      if (first) {
+        pg.ops += rect(M, y, W - 2 * M, 74, .95) + rect(M, y, W - 2 * M, 74);
+        pg.ops += txt(M + 10, y + 18, "Thème :", 10, true) + txt(M + 70, y + 18, PDFW.fit(q.theme, 300, 10), 10);
+        pg.ops += txt(M + 10, y + 36, "Animateur :", 10, true) + txt(M + 70, y + 36, PDFW.fit(q.anim, 300, 10), 10);
+        pg.ops += txt(M + 10, y + 54, "Participation :", 10, true) + txt(M + 90, y + 54, `${n} émargé(s) sur ${q.presents.length} présent(s) sur site (${q.presents.length ? Math.round(n / q.presents.length * 100) : 0} %)`, 10);
+        pg.ops += txt(W - M - 150, y + 14, "Signature de l'animateur", 8, false, .4);
+        await img(q.sigAnim, W - M - 150, y + 18, 140, 50, pg);
+        y += 90;
+      }
+      let x = M; cols.forEach(([h, w]) => { pg.ops += rect(x, y, w, 20, .9) + rect(x, y, w, 20) + txt(x + 4, y + 13, h.toUpperCase(), 7.5, true, .15); x += w; });
+      return { pg, y: y + 20 };
+    };
+    let { pg, y } = await newPage(true);
+    const em = q.presents.filter(p => q.part[p.k]);
+    for (let i = 0; i < em.length; i++) {
+      if (y + ROW > H - M - 60) ({ pg, y } = await newPage(false));
+      const p = em[i]; let x = M;
+      const vals = [String(i + 1), p.nom, p.prenom, p.societe];
+      for (let c = 0; c < cols.length; c++) {
+        const w = cols[c][1]; pg.ops += rect(x, y, w, ROW);
+        if (c < 4) pg.ops += txt(x + 4, y + ROW / 2 + 3.5, PDFW.fit(vals[c], w - 8, 9, c === 1), 9, c === 1);
+        else if (q.part[p.k].sig) await img(q.part[p.k].sig, x + 4, y + 3, w - 8, ROW - 6, pg);
+        else pg.ops += txt(x + 4, y + ROW / 2 + 3.5, `Émargé à ${hhmm(q.part[p.k].t)} (appui)`, 9, false, .2);
+        x += w;
+      }
+      y += ROW;
+    }
+    y += 18;
+    if (y > H - M - 80) ({ pg, y } = await newPage(false));
+    pg.ops += txt(M, y, abs.length ? `Présents sur site non émargés (${abs.length}) : à sensibiliser` : "Tous les présents sur site ont émargé.", 10, true);
+    y += 14;
+    for (const p of abs) { if (y > H - M - 30) ({ pg, y } = await newPage(false)); pg.ops += txt(M + 10, y, `• ${p.nom} ${p.prenom} — ${p.societe}`, 9.5, false, .2); y += 14; }
+    const exported = new Date().toLocaleString("fr-FR");
+    pages.forEach((p, i) => p.ops += txt(M, H - M + 14, `Exporté le ${exported} · Page ${i + 1} / ${pages.length} · Présents = personnes pointées sur site au moment du quart d'heure`, 7.5, false, .45));
+    return PDFW.pack(pages, images, W, H);
+  }
+
+  // ---- Enlèvement de déchets (jour J) et pesée (J+1 / J+2)
+  let lev = null;
+  $("levType").append(...LEV_TYPES.map(([k, t, sub]) => el("button", { class: "ecat", type: "button", "aria-pressed": "false", "data-k": k,
+    onclick: e => { lev.type = k; pressOne($("levType"), e.currentTarget); paintLevForm(); } }, t, el("small", { text: sub }))));
+  FILIERES.forEach(f => $("levFilDD").append(el("button", { class: "qchip dd", type: "button", "aria-pressed": "false", text: f.k,
+    onclick: e => { pressOne($("levFilDD"), e.currentTarget); lev.filiere = f.k; } })));
+  [1, 2, 3, 4].forEach(n => $("levNb").append(el("button", { class: "qchip", type: "button", "aria-pressed": String(n === 1), text: n + (n > 1 ? " bacs" : " bac"),
+    onclick: e => { pressOne($("levNb"), e.currentTarget); lev.nb = n; } })));
+  function paintLevForm() {
+    const t = lev.type;
+    $("levDDBox").hidden = t !== "dd"; $("levBsdBox").hidden = t !== "dd"; $("levNbBox").hidden = t !== "tv";
+    $("levBonLbl").textContent = t === "4flux" ? "N° de bordereau (obligatoire)" : "N° de bordereau / bon (facultatif)";
+    $("levNote").textContent = t === "tv" ? "Bac tout-venant : pas de ticket de pesée, l'enlèvement est simplement compté."
+      : t ? "Le tonnage se saisit plus tard, à réception du ticket de pesée (J+1 / J+2)." : "";
+  }
+  function openLev() {
+    const now = Date.now(); lev = { ts: now, type: null, filiere: null, nb: 1 };
+    $("levTime").textContent = hhmm(now); $("levDate").textContent = longDate(new Date(now));
+    document.querySelectorAll("#levType .ecat, #levFilDD .qchip").forEach(b => b.setAttribute("aria-pressed", "false"));
+    $("levNb").querySelectorAll(".qchip").forEach((b, i) => b.setAttribute("aria-pressed", String(i === 0)));
+    $("levPresta").value = ""; $("levBon").value = ""; $("levBsd").value = ""; $("levMsg").textContent = "";
+    const prestas = [...new Set(S.levees.slice().sort((a, b) => b.ts - a.ts).map(l => l.presta))].slice(0, 4);
+    $("levPrestaChips").replaceChildren(...prestas.map(p => el("button", { class: "qchip", type: "button", text: p, onclick: () => { $("levPresta").value = p; } })));
+    paintLevForm(); $("dlgLev").showModal();
+  }
+  $("formLev").addEventListener("submit", async e => {
+    e.preventDefault();
+    const presta = $("levPresta").value.trim(), bon = $("levBon").value.trim(), bsd = $("levBsd").value.trim().toUpperCase(), t = lev.type;
+    if (!t) { $("levMsg").textContent = "Choisis ce qui part."; return; }
+    if (t === "dd" && !lev.filiere) { $("levMsg").textContent = "Choisis le déchet dangereux."; return; }
+    if (!presta) { $("levMsg").textContent = "Indique le prestataire."; return; }
+    if (t === "4flux" && !bon) { $("levMsg").textContent = "Benne 4 flux : saisis le n° de bordereau."; return; }
+    if (t === "dd" && !bsd) { $("levMsg").textContent = "Déchet dangereux : saisis le n° de BSD Trackdéchets."; return; }
+    await S.db.collection("levees").add({ date: dayKey(new Date(lev.ts)), ts: lev.ts, type: t, filiere: t === "dd" ? lev.filiere : LEV_LAB[t], dd: t === "dd",
+      nb: t === "tv" ? lev.nb : null, presta, bon, bsd: t === "dd" ? bsd : "", bsdSolde: null, tonnes: null, flux: null, devenir: null });
+    $("dlgLev").close(); paintHse();
+    toast(t === "tv" ? "Collecte du bac enregistrée." : "Enlèvement enregistré. En attente du ticket de pesée.");
+  });
+  let curLev = null;
+  const num = v => { const x = parseFloat(String(v).replace(",", ".")); return Number.isFinite(x) ? x : null; };
+  function openPes(l) {
+    curLev = l; const t = levType(l);
+    $("pesWhat").textContent = levLab(l);
+    $("pesSub").textContent = `Enlèvement du ${longDate(fromKey(l.date))} à ${hhmm(l.ts)} · ${l.presta}${l.bon ? " · bordereau " + l.bon : ""}${l.bsd ? " · " + l.bsd : ""}`;
+    $("pes4").hidden = t !== "4flux"; $("pesTBox").hidden = t === "4flux" || t === "tv"; $("pesDevBox").hidden = t !== "dd";
+    $("formPes").querySelector('button[type="submit"]').hidden = t === "tv";
+    $("pes4").querySelectorAll("input").forEach(i => { i.value = l.flux && l.flux[i.dataset.flux] != null ? l.flux[i.dataset.flux] : ""; });
+    $("pesT").value = l.tonnes != null && t !== "4flux" ? l.tonnes : ""; $("pesMsg").textContent = t === "tv" ? "Bac tout-venant : pas de pesée à saisir." : "";
+    const def = l.devenir || (FIL[l.filiere] || {}).dev || "elimination";
+    $("pesDev").replaceChildren(...Object.entries(DEVENIR).map(([k, tx]) => el("button", { class: "tog", type: "button", "aria-pressed": String(k === def), "data-dev": k,
+      onclick: e => pressOne($("pesDev"), e.currentTarget) }, el("span", { class: "box", text: "✓" }), el("span", { text: tx }))));
+    $("dlgPes").showModal();
+  }
+  $("formPes").addEventListener("submit", async e => {
+    e.preventDefault();
+    const t = levType(curLev);
+    if (t === "4flux") {
+      const flux = {}; let ok = true, sum = 0;
+      $("pes4").querySelectorAll("input").forEach(i => { const v = i.value.trim() === "" ? 0 : num(i.value); if (v == null || v < 0) ok = false; else { flux[i.dataset.flux] = Math.round(v * 100) / 100; sum += v; } });
+      if (!ok || !(sum > 0)) { $("pesMsg").textContent = "Saisis le tonnage de chaque flux (0 si vide)."; return; }
+      await S.db.doc("levees/" + curLev.id).update({ flux, tonnes: Math.round(sum * 100) / 100, devenir: "matiere" });
+    } else {
+      const v = num($("pesT").value);
+      if (!(v > 0)) { $("pesMsg").textContent = "Saisis le tonnage du ticket de pesée."; return; }
+      const dv = pressed($("pesDev"));
+      await S.db.doc("levees/" + curLev.id).update({ tonnes: Math.round(v * 100) / 100, devenir: t === "cables" ? "matiere" : (dv ? dv.dataset.dev : "elimination") });
+    }
+    $("dlgPes").close(); paintHse(); toast("Pesée enregistrée.");
+  });
+  $("pesDel").addEventListener("click", async () => { await S.db.doc("levees/" + curLev.id).delete(); $("dlgPes").close(); paintHse(); toast("Levée supprimée."); });
+
+
+  // ---------- Événements HSE (déclarés dans l'espace conducteur)
+  const EVT_CATS = [
+    ["sd", "Situation dangereuse", "une condition : balisage, garde-corps…"],
+    ["ad", "Acte dangereux", "un comportement : pas d'EPI, sous charge…"],
+    ["pa", "Presqu'accident", "aurait pu blesser ou casser"],
+    ["asa", "Accident sans arrêt", "soins, reprise du travail"],
+    ["aaa", "Accident avec arrêt", "arrêt de travail prescrit"],
+    ["env", "Accident environnemental", "déversement, fuite, pollution"],
+    ["dm", "Dommage matériel", "engin, matériel, réseau (DT-DICT)"],
+    ["nc", "Non-conformité HSE", "écart au PPSPS, aux consignes…"]
+  ];
+  const EVT_LAB = Object.fromEntries(EVT_CATS.map(c => [c[0], c[1]]));
+  S.evts = [];
+  let evt = null;
+  $("evtCats").append(...EVT_CATS.map(([k, t, sub]) => el("button", { class: "ecat", type: "button", "aria-pressed": "false", "data-k": k,
+    onclick: e => { evt.cat = k; $("evtCats").querySelectorAll(".ecat").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); $("evtJBox").hidden = k !== "aaa"; } },
+    t, el("small", { text: sub }))));
+  function openEvt(ex) {
+    const now = ex ? ex.ts : Date.now();
+    evt = ex ? { ...ex } : { ts: now, cat: null };
+    $("tEvt").textContent = ex ? "Événement du " + shortD(ex.date) : "Déclarer un événement";
+    $("evtTime").textContent = hhmm(now); $("evtDate").textContent = longDate(new Date(now));
+    $("evtCats").querySelectorAll(".ecat").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === evt.cat)));
+    $("evtJBox").hidden = evt.cat !== "aaa";
+    $("evtSoc").value = ex ? ex.societe : ""; $("evtDesc").value = ex ? ex.desc : ""; $("evtJ").value = ex && ex.jours != null ? ex.jours : "";
+    $("evtMsg").textContent = ""; $("evtDel").hidden = !ex; $("evtGo").textContent = ex ? "Enregistrer les modifications" : "Enregistrer l'événement";
+    const socs = [...new Set(S.todayRows.map(r => r.societe))].sort();
+    $("evtSocs").replaceChildren(...socs.map(x => el("button", { class: "qchip", type: "button", text: x, onclick: () => { $("evtSoc").value = x; } })));
+    $("dlgEvt").showModal();
+  }
+  $("hNewEvt").addEventListener("click", () => openEvt(null));
+  $("formEvt").addEventListener("submit", async e => {
+    e.preventDefault();
+    const societe = $("evtSoc").value.trim().toUpperCase(), desc = $("evtDesc").value.trim(), jt = $("evtJ").value.trim();
+    if (!evt.cat) { $("evtMsg").textContent = "Choisis la catégorie."; return; }
+    if (!societe) { $("evtMsg").textContent = "Indique la société concernée."; return; }
+    if (!desc) { $("evtMsg").textContent = "Décris l'événement en une ligne."; return; }
+    const jours = evt.cat === "aaa" && jt !== "" ? parseInt(jt, 10) : null;
+    if (evt.cat === "aaa" && jt !== "" && !(jours >= 0)) { $("evtMsg").textContent = "Jours d'arrêt : un nombre entier."; return; }
+    const data = { date: dayKey(new Date(evt.ts)), ts: evt.ts, cat: evt.cat, societe, desc, jours };
+    if (evt.id) await S.db.doc("evts/" + evt.id).set(data); else await S.db.collection("evts").add(data);
+    $("dlgEvt").close(); paintHse();
+    toast(evt.cat === "aaa" && jours == null ? "Événement enregistré. Pense à compléter les jours d'arrêt." : "Événement enregistré.");
+  });
+  $("evtDel").addEventListener("click", async () => { if (!evt.id || !confirm("Supprimer cet événement ?")) return; await S.db.doc("evts/" + evt.id).delete(); $("dlgEvt").close(); paintHse(); toast("Événement supprimé."); });
+  // Jours sans accident avec arrêt, à une date donnée
+  function joursSansAT(refKey) {
+    const last = S.evts.filter(e => e.cat === "aaa" && e.date <= refKey).map(e => e.date).sort().pop();
+    const from = last || S.firstDay; if (!from) return null;
+    return Math.round((fromKey(refKey) - fromKey(from)) / 86400000);
+  }
+  function paintEvts() {
+    const none = t => el("div", { class: "hnone", text: t });
+    const pend = S.evts.filter(e => e.cat === "aaa" && e.jours == null);
+    $("hArret").replaceChildren(...(pend.length ? pend.map(e => el("button", { class: "hitem pend", type: "button", onclick: () => openEvt(e) },
+      el("div", { class: "who" }, el("div", { class: "n", text: "Accident avec arrêt · " + e.societe }), el("div", { class: "s", text: `${shortD(e.date)} · ${e.desc}` })),
+      el("span", { class: "pill warn", text: "Saisir les jours" }))) : [none("Rien à compléter.")]));
+    $("hEvtList").replaceChildren(...(S.evts.length ? S.evts.slice().sort((a, b) => b.ts - a.ts).slice(0, 6).map(e => el("button", { class: "hitem" + (e.cat === "aaa" || e.cat === "asa" || e.cat === "env" ? " pend" : ""), type: "button", onclick: () => openEvt(e) },
+      el("div", { class: "who" }, el("div", { class: "n", text: EVT_LAB[e.cat] + " · " + e.societe }), el("div", { class: "s", text: `${shortD(e.date)} à ${hhmm(e.ts)} · ${e.desc}` })),
+      e.cat === "aaa" ? el("span", { class: "pill " + (e.jours == null ? "warn" : "on"), text: e.jours == null ? "jours ?" : e.jours + " j d'arrêt" }) : null)) : [none("Aucun événement déclaré.")]));
+  }
+  // Données du rapport mensuel : événements du mois, heures travaillées (mois et cumul), jours sans AT
+  async function evtReport(m) {
+    const endKey = (m === S.today.slice(0, 7) ? S.today : dayKey(new Date(fromKey(m + "-01").getFullYear(), fromKey(m + "-01").getMonth() + 1, 0)));
+    const aaaCum = S.evts.filter(e => e.cat === "aaa" && e.date <= endKey).length;
+    return { list: S.evts.filter(e => e.date.slice(0, 7) === m), cats: EVT_CATS.map(c => [c[0], c[1]]), aaaCum, sansAT: joursSansAT(endKey), endKey };
+  }
+
+
   (async () => {
     try { await LocalDB.init(); } catch { render(); return; }
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -1806,6 +2811,10 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     db.doc("config/sauvegarde").onSnapshot(s => { lastBackup = (s.exists && s.data().last) || 0; backupReminder(); }, () => {});
     db.doc("config/envoi").onSnapshot(s => { lastSent = (s.exists && s.data().last) || 0; eveningCheck(); }, () => {});
     db.collection("personnes").onSnapshot(s => { S.people = s.docs.map(d => ({ id: d.id, ...d.data() })); S.byId = Object.fromEntries(S.people.map(p => [p.id, p])); render(); backupReminder(); if ($("dlgIn").open) refreshAcc(); }, () => {});
+    db.collection("qhs").onSnapshot(s => { S.qhs = s.docs.map(d => ({ id: d.id, ...d.data() })); if ($("dlgHse").open) paintHse(); }, () => {});
+    db.collection("levees").onSnapshot(s => { S.levees = s.docs.map(d => ({ id: d.id, ...d.data() })); if ($("dlgHse").open) paintHse(); }, () => {});
+    db.collection("evts").onSnapshot(s => { S.evts = s.docs.map(d => ({ id: d.id, ...d.data() })); if ($("dlgHse").open) paintHse(); }, () => {});
+    db.collection("pointages").get().then(s => { S.firstDay = s.docs.map(d => d.data().date).sort()[0] || null; }).catch(() => {});
     subToday(); setView(S.view); paintSite(); render();
   })();
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});

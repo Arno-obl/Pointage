@@ -38,7 +38,23 @@ Alternative : GitHub Pages, ou un serveur web Ensio en HTTPS (demander au servic
 - **Sortie temporaire** (pause déjeuner, fournitures / dépôt) : bouton **Départ** → la personne → un des deux gros boutons orange. Un appui, sans signature. Elle passe « En pause ».
 - **Retour de pause** : bouton **Arrivée** → son nom apparaît en haut (« De retour de pause ? ») → un appui.
 - Si la personne part en fin de journée sans être revenue, son départ définitif (avec signature) clôt la pause. Les pauses sont **déduites** de sa durée de présence (journal, PDF du jour, Excel).
-- **Réglages** : envoi de la journée et du mois, sauvegarde, restauration, logos.
+- **Réglages** : envoi de la journée et du mois, sauvegarde, restauration, logos, espace conducteur.
+
+## 3 · v18. Nouveautés
+
+**Code conducteur / responsable de site : `1909`** (à ne pas afficher sur le chantier). Une fois saisi, il reste valable 15 minutes.
+
+- **Titres à la première arrivée** : bloc « Conduite d'engins, habilitations, AIPR » → **Saisir**.
+  - *Conduite d'engins* : CACES (recommandation → catégorie → date de fin) ; l'autorisation de conduite de l'employeur est cochée d'office sur chaque ligne (décocher si l'engin n'y figure pas) ; engins sans CACES ; une date de fin d'autorisation facultative.
+  - *Habilitation électrique* : symboles + date de fin. *AIPR* : oui / non. Bouton **Aucun titre** pour un manœuvre ou un visiteur.
+  - Alertes non bloquantes : rouge = expiré, orange = autorisation de conduite manquante, jaune = expire sous 60 jours. Visibles à l'arrivée, dans le journal et la fiche de la personne.
+  - Les intervenants déjà connus se voient proposer le bloc tant que leurs titres ne sont pas renseignés ; on peut aussi les saisir en touchant leur ligne dans le journal.
+- **Sortie par le responsable de site** (personne partie sans émarger) : **Départ** → la personne → cocher « Sortie faite par le responsable de site (sans émargement) » → code → **Valider**. Pour un oubli d'un jour précédent : toucher la ligne « Non pointé » dans le journal → même case → heure → Enregistrer. Ces sorties restent comptées dans « Départs sans émargement ».
+- **Espace conducteur** (Réglages → Espace conducteur, code) :
+  - **Quart d'heure sécu** : thème, animateur, chaque présent signe en touchant son nom, signature de l'animateur. Objectif : au moins 1 par mois. PDF d'émargement envoyable.
+  - **Enlèvement de déchets** : benne 4 flux (n° de bordereau obligatoire, puis 4 tonnages bois / métal / plastique / carton à réception du ticket), bac tout-venant 240 L (nombre de bacs, sans pesée), câbles en recyclage (poids à réception du ticket), déchets dangereux (BSD Trackdéchets obligatoire).
+  - **Événements** : 8 catégories (situation dangereuse, acte dangereux, presqu'accident, accident sans arrêt, accident avec arrêt, accident environnemental, dommage matériel, non-conformité HSE), société, une ligne ; jours d'arrêt à compléter plus tard.
+- **Rapport mensuel (Excel)** : bloc « Prévention, sécurité & environnement » dans le tableau de bord, onglets **Prévention et environnement**, **Événements**, **Titres et habilitations** (personnes présentes dans le mois, état de chaque titre à leur dernier jour de présence). La feuille de présence du jour ne change pas.
 
 ## 3 bis. Envoyer les documents
 
@@ -55,7 +71,7 @@ Astuce : configurer sur la tablette un compte Gmail dédié au chantier, et s'en
 ## 3 ter. Logos et tableau de bord
 
 - **Logos** : le logo **Ensio** est intégré à l'appli (accueil et exports). Dans **Réglages → Logos**, ajoute le logo du **partenaire consortium** et celui du **client** (image PNG ou JPG). Ils apparaissent en haut du PDF du jour et de l'Excel, dans l'ordre Ensio · partenaire · client, et sont inclus dans la sauvegarde.
-- L'**Excel du mois** (et son équivalent PDF envoyé par « Envoyer le mois ») s'ouvre sur le **Tableau de bord** : 8 indicateurs (heures de présence du chantier, intervenants, jours d'activité, effectif moyen et pic, accueils sécurité du mois, cartes BTP vérifiées, départs non pointés, présence moyenne d'une société), un graphique des heures de présence par entreprise, un graphique de l'effectif par jour, puis le détail par entreprise et par jour. Les tuiles orange signalent ce qui est à régulariser.
+- L'**Excel du mois** (et son équivalent PDF envoyé par « Envoyer le mois ») s'ouvre sur le **Tableau de bord** : 8 indicateurs (heures de présence du chantier, intervenants, jours d'activité, effectif moyen et pic, accueils sécurité du mois, cartes BTP vérifiées, départs sans émargement, présence moyenne d'une société), un graphique des heures de présence par entreprise, un graphique de l'effectif par jour, puis le détail par entreprise et par jour. Les tuiles orange signalent ce qui est à régulariser.
 - **Heures de présence** = pour une société, un jour donné : de l'arrivée de sa première personne au départ de sa dernière personne. Ce n'est pas la somme des heures de ses intervenants. Pour le chantier : de la première arrivée au dernier départ de la journée.
 - Les onglets **Historique** (avec signatures) et **Synthèse sociétés** sont inchangés.
 
@@ -74,7 +90,7 @@ Restaurer (nouvelle tablette ou après effacement) : **Réglages → Restaurer**
 
 1. Remplacer **tous les fichiers** du site (au minimum `index.html` et `sw.js`) par ceux du nouveau zip.
 2. Attendre **10 minutes** (le temps que l'hébergeur publie).
-3. Vérifier dans Chrome : ouvrir `https://…/sw.js` → la 3e ligne doit afficher la nouvelle version (ex. `pointage-v10`).
+3. Vérifier dans Chrome : ouvrir `https://…/sw.js` → la 3e ligne doit afficher la nouvelle version (ex. `pointage-v18`).
 4. Sur la tablette, avec réseau : ouvrir l'appli, la **fermer complètement** (écran des applis récentes → glisser), la rouvrir. Répéter une fois.
 5. Contrôle : **Réglages** → en bas, « Version de l'appli ».
 
