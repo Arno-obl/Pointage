@@ -40,6 +40,11 @@ Alternative : GitHub Pages, ou un serveur web Ensio en HTTPS (demander au servic
 - Si la personne part en fin de journée sans être revenue, son départ définitif (avec signature) clôt la pause. Les pauses sont **déduites** de sa durée de présence (journal, PDF du jour, Excel).
 - **Réglages** : envoi de la journée et du mois, sauvegarde, restauration, logos, espace conducteur.
 
+## 3 · v19. Nouveautés
+
+- **Suivi des engins** (espace conducteur) : « Arrivée d'un engin » → type, entreprise qui le gère, n° de parc, dates d'arrivée et de départ, date du dernier rapport de VGP (périodicité proposée : 6 mois pour le levage, 12 mois sinon, modifiable) et contrôle d'arrivée. Une case non cochée = « contrôle incomplet ». Alerte sur l'accueil un mois avant la VGP. Nouvel onglet « Engins » dans le rapport du mois.
+- **Page de garde « Rapport mensuel HSE »** (A4 portrait) en premier onglet du rapport du mois. À remplir une fois : Réglages → « Page de garde du rapport mensuel » (lieu, client, consortium, établi par) → Enregistrer.
+
 ## 3 · v18. Nouveautés
 
 **Code conducteur / responsable de site : `1909`** (à ne pas afficher sur le chantier). Une fois saisi, il reste valable 15 minutes.
