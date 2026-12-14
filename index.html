@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pointage chantier</title>
+<title>eQuality</title>
 <meta name="theme-color" content="#033A6E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -304,6 +304,39 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
 .chk .tog{align-items:flex-start}
 .chk .tog small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px}
 .trow select{font:600 16px var(--mono);padding:9px 10px;border:2px solid var(--line);border-radius:10px;min-height:46px;background:var(--panel);color:var(--ink)}
+.gnrbar{display:grid;grid-template-columns:auto 1fr;gap:12px;margin-top:12px}
+.gnrbtn{border:0;border-radius:16px;padding:12px 26px;background:linear-gradient(135deg,#F29D38,#E0631A);color:#fff;font-weight:800;font-size:24px;min-height:76px;text-align:left;box-shadow:0 6px 18px rgba(224,99,26,.2)}
+.gnrbtn small{display:block;font-size:13px;font-weight:600;opacity:.9}
+.cuve{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:grid;gap:6px;align-content:center}
+.cuve b{font-size:18px}.cuve .t{font-size:14px;color:var(--muted)}
+.cuve .bar{height:14px;border-radius:7px;background:#E3E8EE;overflow:hidden}.cuve .bar i{display:block;height:100%;background:linear-gradient(90deg,#0E86BB,#2BC4C9)}
+.cuve.low{border-color:#E9A6C5;background:var(--out-soft)}.cuve.low .bar i{background:#C8296F}
+#dlgGnr .trow label{flex:1 1 220px;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+#dlgGnr .trow input{font:inherit;font-size:24px;font-weight:700;color:var(--ink);padding:10px 14px;border:1px solid var(--line);border-radius:10px;min-height:56px;width:100%;box-sizing:border-box}
+#gnrFin{border:2px solid #E0631A !important}
+@media (max-width:560px){.gnrbar{grid-template-columns:1fr}}
+.hright{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.topnav{display:flex;gap:6px}
+.nbtn{position:relative;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:6px 8px 5px;display:grid;justify-items:center;gap:2px;color:#033A6E;font-size:11px;font-weight:600;min-width:66px;min-height:56px;cursor:pointer}
+.nbtn svg{width:26px;height:26px}
+.nbtn .dot{position:absolute;top:4px;right:9px;width:12px;height:12px;border-radius:50%;background:#D7263D;border:2px solid #fff;display:none}
+.nbtn.alert .dot{display:block}
+#btnLogos{display:none}
+.bkwarn{color:#8E1F4F;font-weight:600}
+#dlgEG .gnrbar{margin-top:0}
+.egsub{font-size:13px;color:var(--muted);margin-top:-4px}
+.egact{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}
+.egbtn{border:0;border-radius:14px;padding:12px 14px;color:#fff;font-weight:800;font-size:18px;min-height:78px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:3px;cursor:pointer}
+.egbtn small{font-weight:500;font-size:12px;opacity:.9}
+.egbtn.g{background:linear-gradient(135deg,#F29D38,#E0631A)}.egbtn.e{background:#0E86BB}.egbtn.l{background:#033A6E}
+.egbtn:disabled{opacity:.45}
+.egtabs{display:flex;background:#EEF2F6;border-radius:12px;padding:4px;gap:4px}
+.egtab{flex:1;border:0;background:transparent;padding:12px;border-radius:9px;font-weight:700;font-size:16px;color:var(--muted);cursor:pointer}
+.egtab[aria-selected="true"]{background:#fff;color:#033A6E;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.egsec{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;color:#033A6E;margin-top:4px}
+.eglnk{border:1px solid #BFE0EE;background:#fff;color:#0E86BB;font-weight:600;font-size:13px;border-radius:8px;padding:7px 10px;min-height:38px;cursor:pointer}
+#egPanCar{display:grid;gap:10px}#egPanCar[hidden]{display:none}
+@media (max-width:560px){.egact{grid-template-columns:1fr}}
 .vgpline{font-size:14px;color:var(--ink);background:var(--bg);border-radius:10px;padding:10px 12px}
 .hbig.evt{background:linear-gradient(135deg,#E5307E,#8E1F74)}
 .ecats{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
@@ -346,7 +379,7 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
   <header class="top">
     <div class="site">
       <img class="brand" id="brandLogo" src="" alt="Ensio" width="174" height="70">
-      <span class="eyebrow">Suivi des présences chantier</span>
+      <span class="eyebrow">eQuality · suivi de chantier</span>
       <button class="siteName" id="siteName" type="button">Chantier<span class="pen" aria-hidden="true">✎</span></button>
       <form class="siteEdit" id="siteEdit" hidden>
         <input id="siteInput" maxlength="80" placeholder="Nom du chantier" aria-label="Nom du chantier">
@@ -354,11 +387,19 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
         <button class="btn" type="button" id="siteCancel">Annuler</button>
       </form>
     </div>
-    <div class="clock"><div class="t" id="clock">--:--</div><div class="d" id="today"></div></div>
+    <div class="hright">
+      <nav class="topnav" aria-label="Menu">
+        <button class="nbtn" type="button" id="navEG" aria-label="Engins et GNR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="16.5" width="11" height="4" rx="2"/><path d="M4 16.5V12h5l2 4.5"/><path d="M9 12l5-6 4.5 3.5-2 3"/><path d="M20.5 18.2a1.7 1.7 0 0 1-3.4 0c0-1.2 1.7-3.2 1.7-3.2s1.7 2 1.7 3.2z"/></svg><span>Engins · GNR</span><i class="dot"></i></button>
+        <button class="nbtn" type="button" id="navQh" aria-label="Quarts d'heure sécu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5"/><path d="M12 12V3.5a8.5 8.5 0 0 1 8.5 8.5z" fill="currentColor" opacity=".25"/></svg><span>¼ h sécu</span><i class="dot"></i></button>
+        <button class="nbtn" type="button" id="navLev" aria-label="Déchets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5.5M14 11v5.5"/></svg><span>Déchets</span><i class="dot"></i></button>
+        <button class="nbtn" type="button" id="navEvt" aria-label="Événements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5"/><path d="M12 17.3v.2"/></svg><span>Événements</span><i class="dot"></i></button>
+        <button class="nbtn" type="button" id="navSet" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.6"/><path d="M12 2.6v2.8M12 18.6v2.8M2.6 12h2.8M18.6 12h2.8M5.4 5.4l2 2M16.6 16.6l2 2M5.4 18.6l2-2M16.6 7.4l2-2"/></svg><span>Réglages</span><i class="dot"></i></button>
+      </nav>
+      <div class="clock"><div class="t" id="clock">--:--</div><div class="d" id="today"></div></div>
+    </div>
   </header>
 
   <div class="banner" id="banner" hidden></div>
-  <div class="banner" id="vgpBanner" hidden></div>
   <div class="evening" id="evening" hidden>
     <div><b>Envoi du soir</b><span id="eveTxt">La journée n'a pas encore été envoyée.</span></div>
     <button class="btn primary" type="button" id="eveBtn">Envoyer la journée</button>
@@ -470,9 +511,9 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
   <form class="dlg" method="dialog">
     <div class="dtitle neutral"><h3 id="tLogos">Réglages</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
     <div class="rsec">
-      <b>Espace conducteur</b>
-      <div class="s" style="color:var(--muted)">Quarts d'heure sécu, levées de bennes, pesées et BSD. Protégé par un code.</div>
-      <div class="fixrow"><button class="btn primary" id="hseOpen" type="button">🔒 Ouvrir l'espace conducteur</button></div>
+      <b>Code responsable</b>
+      <div class="s" style="color:var(--muted)">Une fois saisi, le code reste valable 15 minutes. Verrouille en partant si la tablette reste sans surveillance.</div>
+      <div class="fixrow"><button class="btn primary" id="hLock" type="button">🔒 Verrouiller maintenant</button></div>
     </div>
     <div class="rsec">
       <b>Envoyer</b>
@@ -492,6 +533,7 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
     </div>
     <div class="rsec">
       <b>Sauvegarde</b>
+      <div class="s bkwarn" id="bkWarn" hidden></div>
       <div class="s" style="color:var(--muted)">À envoyer régulièrement : si la tablette est perdue ou cassée, c'est ce fichier qui permet de tout récupérer.</div>
       <div class="fixrow">
         <button class="btn primary" id="bkSend" type="button">Envoyer la sauvegarde</button>
@@ -524,14 +566,14 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
         <div class="fixrow"><label class="btn fbtn">Choisir une image<input type="file" accept="image/png,image/jpeg,image/webp" class="fileov" data-logo="client" aria-label="Logo client"></label><button class="btn danger" type="button" data-logodel="client">Retirer</button></div>
       </div>
     </div>
-    <div class="s" style="color:var(--muted);font-size:13px">Version de l'appli : <b>v19 · 9 décembre 2026</b></div>
+    <div class="s" style="color:var(--muted);font-size:13px">Version de l'appli : <b>v20 · 14 décembre 2026</b></div>
   </form>
 </dialog>
 
 <!-- ===== Espace conducteur ===== -->
 <dialog id="dlgPin" aria-labelledby="tPin">
   <form class="dlg" id="formPin" method="dialog">
-    <div class="dtitle neutral"><h3 id="tPin">Espace conducteur</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="dtitle neutral"><h3 id="tPin">Code responsable</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
     <div class="note">Réservé au conducteur de travaux / responsable de site. Saisis le code à 4 chiffres.</div>
     <div class="pinrow"><input id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Code conducteur"></div>
     <div class="msg" id="pinMsg"></div>
@@ -539,24 +581,62 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
   </form>
 </dialog>
 
-<dialog id="dlgHse" aria-labelledby="tHse">
-  <form class="dlg scroll" method="dialog">
-    <div class="dtitle neutral"><h3 id="tHse">Espace conducteur</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
-    <div class="hkpis" id="hseKpis"></div>
-    <div class="hgo">
-      <button class="hbig qh" type="button" id="hNewQh">Quart d'heure sécu<small>Lancer et émarger les présents</small></button>
-      <button class="hbig lev" type="button" id="hNewLev">Enlèvement de déchets<small>Benne 4 flux, bac tout-venant, câbles…</small></button>
-      <button class="hbig eng" type="button" id="hNewEng">Arrivée d'un engin<small>Gestion, VGP, contrôle d'arrivée</small></button>
-      <button class="hbig evt" type="button" id="hNewEvt">Déclarer un événement<small>Accident, presqu'accident, situation dangereuse…</small></button>
-    </div>
-    <div class="hsec"><b>Engins sur le chantier</b><div class="plist" id="hEngList"></div></div>
-    <div class="hsec"><b>Jours d'arrêt à compléter</b><div class="plist" id="hArret"></div></div>
+<dialog id="dlgPQh" aria-labelledby="tPQh">
+  <form class="dlg scroll" method="dialog" id="formPQh">
+    <div class="dtitle neutral"><h3 id="tPQh">Quarts d'heure sécu</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="hkpis" id="kQh"></div>
+    <div class="hgo"><button class="hbig qh" type="button" id="hNewQh">Quart d'heure sécu<small>Lancer et émarger les présents</small></button></div>
+    <div class="hsec"><b>Derniers quarts d'heure</b><div class="plist" id="hQhList"></div></div>
+    <div class="s" style="color:var(--muted);font-size:13px">Consultation libre. Le code responsable est demandé pour enregistrer ou modifier.</div>
+  </form>
+</dialog>
+
+<dialog id="dlgPLev" aria-labelledby="tPLev">
+  <form class="dlg scroll" method="dialog" id="formPLev">
+    <div class="dtitle neutral"><h3 id="tPLev">Déchets</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="hkpis" id="kLev"></div>
+    <div class="hgo"><button class="hbig lev" type="button" id="hNewLev">Enlèvement de déchets<small>Benne 4 flux, câbles, déchets dangereux</small></button></div>
     <div class="hsec"><b>Pesées en attente</b><div class="plist" id="hPending"></div></div>
     <div class="hsec"><b>BSD à solder</b><div class="plist" id="hBsd"></div></div>
-    <div class="hsec"><b>Derniers quarts d'heure</b><div class="plist" id="hQhList"></div></div>
     <div class="hsec"><b>Derniers enlèvements de déchets</b><div class="plist" id="hLevList"></div></div>
+    <div class="s" style="color:var(--muted);font-size:13px">Consultation libre. Le code responsable est demandé pour enregistrer ou modifier.</div>
+  </form>
+</dialog>
+
+<dialog id="dlgPEvt" aria-labelledby="tPEvt">
+  <form class="dlg scroll" method="dialog" id="formPEvt">
+    <div class="dtitle neutral"><h3 id="tPEvt">Événements HSE</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="hkpis" id="kEvt"></div>
+    <div class="hgo"><button class="hbig evt" type="button" id="hNewEvt">Déclarer un événement<small>Accident, presqu'accident, situation dangereuse…</small></button></div>
+    <div class="hsec"><b>Jours d'arrêt à compléter</b><div class="plist" id="hArret"></div></div>
     <div class="hsec"><b>Derniers événements</b><div class="plist" id="hEvtList"></div></div>
-    <button class="btn" type="button" id="hLock">Verrouiller l'espace conducteur</button>
+    <div class="s" style="color:var(--muted);font-size:13px">Consultation libre. Le code responsable est demandé pour enregistrer ou modifier.</div>
+  </form>
+</dialog>
+
+<dialog id="dlgEG" aria-labelledby="tEG">
+  <form class="dlg scroll" method="dialog" id="formEG">
+    <div class="dtitle neutral"><h3 id="tEG">Engins et GNR</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="egsub">Consultation libre · 🔒 code responsable demandé pour agir</div>
+    <div class="hkpis" id="kEG"></div>
+    <div class="banner" id="vgpBanner" hidden></div>
+    <div class="banner" id="gnrBanner" hidden></div>
+    <div class="egact">
+      <button class="egbtn g" id="btnGnr" type="button">⛽ Faire un plein<small>Le plus fréquent</small></button>
+      <button class="egbtn e" id="hNewEng" type="button">🚜 Arrivée d'un engin<small>Fiche, VGP, contrôle</small></button>
+      <button class="egbtn l" id="hLiv" type="button">🛢 Livraison de GNR<small>Jauge, litres, bon</small></button>
+    </div>
+    <div class="egtabs" role="tablist">
+      <button class="egtab" type="button" role="tab" id="egTabEng" aria-selected="true">Engins</button>
+      <button class="egtab" type="button" role="tab" id="egTabCar" aria-selected="false">Carburant</button>
+    </div>
+    <div id="egPanEng"><div class="plist" id="hEngList"></div></div>
+    <div id="egPanCar" hidden>
+      <div class="cuve" id="cuveBox"></div>
+      <div class="vgpline" id="hCuve"></div>
+      <div class="egsec">Historique de la cuve<span><button class="eglnk" type="button" id="hJauge">Relevé de jauge</button> <button class="eglnk" type="button" id="hCuveSet">⚙ Réglages de la cuve</button></span></div>
+      <div class="plist" id="hGnrList"></div>
+    </div>
   </form>
 </dialog>
 
@@ -656,11 +736,60 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
   </form>
 </dialog>
 
+<dialog id="dlgGnr" aria-labelledby="tGnr">
+  <form class="dlg scroll" id="formGnr" method="dialog">
+    <div class="dtitle neutral"><h3 id="tGnr">⛽ Prise de GNR</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="ql">Engin</div>
+    <div class="ecats" id="gnrEng"></div>
+    <div class="trow"><label>Compteur du pistolet au départ<input id="gnrDeb" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label>Compteur à la fin du plein<input id="gnrFin" type="text" inputmode="decimal" autocomplete="off" placeholder="Chiffre affiché"></label></div>
+    <div class="vgpline" id="gnrLine"></div>
+    <label class="f">Compteur horaire de l'engin (h)<input id="gnrH" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. : 1 845"></label>
+    <div class="quick"><span class="ql">Servi par</span><div class="qchips open" id="gnrPars"></div></div>
+    <label class="f">Nom<input id="gnrPar" maxlength="60" placeholder="Nom de la personne qui sert"></label>
+    <div class="msg" id="gnrMsg"></div>
+    <button class="go in" type="submit" id="gnrGo">Enregistrer le plein</button>
+    <div class="fixrow"><button class="btn danger" type="button" id="gnrDel" hidden>Supprimer ce plein</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgCuve" aria-labelledby="tCuve">
+  <form class="dlg scroll" id="formCuve" method="dialog">
+    <div class="dtitle neutral"><h3 id="tCuve">Cuve GNR</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="note" id="cuNote">Mise en service, une seule fois au début du chantier.</div>
+    <label class="f">Capacité de la cuve (L)<input id="cuCap" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. : 3 000"></label>
+    <label class="f">Compteur du pistolet à la mise en service<input id="cuIdx" type="text" inputmode="decimal" autocomplete="off" placeholder="Chiffre affiché sur le totalisateur"></label>
+    <label class="f">GNR dans la cuve à la mise en service (L, jauge)<input id="cuStock" type="text" inputmode="decimal" autocomplete="off"></label>
+    <label class="f">Date de mise en service<input id="cuDate" type="date"></label>
+    <div class="msg" id="cuMsg"></div>
+    <button class="go in" type="submit">Enregistrer</button>
+  </form>
+</dialog>
+
+<dialog id="dlgOp" aria-labelledby="tOp">
+  <form class="dlg scroll" id="formOp" method="dialog">
+    <div class="dtitle neutral"><h3 id="tOp">Livraison de GNR</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <label class="f">Date<input id="opDate" type="date"></label>
+    <label class="f"><span id="opJLab">Jauge avant livraison (L)</span><input id="opJauge" type="text" inputmode="decimal" autocomplete="off"></label>
+    <div id="opLivBox">
+      <label class="f">Litres livrés (bon de livraison)<input id="opLit" type="text" inputmode="decimal" autocomplete="off"></label>
+      <div class="quick"><span class="ql">Fournisseur</span><div class="qchips open" id="opFourns"></div></div>
+      <label class="f">Fournisseur<input id="opFourn" maxlength="60"></label>
+      <label class="f">N° du bon de livraison<input id="opBl" maxlength="40"></label>
+    </div>
+    <div class="vgpline" id="opLine"></div>
+    <div class="msg" id="opMsg"></div>
+    <button class="go in" type="submit" id="opGo">Enregistrer</button>
+    <div class="fixrow"><button class="btn danger" type="button" id="opDel" hidden>Supprimer</button></div>
+  </form>
+</dialog>
+
 <dialog id="dlgPes" aria-labelledby="tPes">
   <form class="dlg scroll" id="formPes" method="dialog">
     <div class="dtitle env"><h3 id="tPes">Pesée</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
     <div class="who"><div class="n" id="pesWhat" style="font-size:20px"></div><div class="s" id="pesSub"></div></div>
     <label class="f" id="pesTBox">Tonnage du ticket de pesée (t)<input id="pesT" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. : 2,35"></label>
+    <div class="ql" id="pes4L" hidden>Détail par matière — facultatif, seulement si le prestataire le donne</div>
     <div class="flux4" id="pes4" hidden>
       <label class="f">Bois (t)<input data-flux="Bois" type="text" inputmode="decimal" autocomplete="off"></label>
       <label class="f">Métal (t)<input data-flux="Métal" type="text" inputmode="decimal" autocomplete="off"></label>
@@ -1761,8 +1890,8 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
           { lab: "Quarts d'heure sécu tenus", v: qhs.length, st: ST.tInt, sub: `objectif : au moins ${hse.freq || 1} par mois`, warn: qhs.length < prevus },
           { lab: "Taux de participation", v: pres ? em / pres : 0, st: ST.tPct, sub: `${em} émargement(s) sur ${pres} présent(s)` },
           { lab: "Intervenants non sensibilisés", v: nonSens.length, st: ST.tInt, sub: nonSens.length ? "présents ce mois, aucun ¼ h suivi" : "tous ont suivi au moins un ¼ h", warn: nonSens.length > 0 },
-          { lab: "Enlèvements de déchets", v: levs.length, st: ST.tInt, sub: `${nT("4flux")} benne(s) 4 flux · ${bacs} bac(s) tout-venant · ${nT("cables")} départ(s) câbles` },
-          { lab: "Tonnes évacuées (pesées)", v: r1(tonnes), st: ST.tDec, sub: `${pesees} pesée(s) reçue(s) · tout-venant non pesé` },
+          { lab: "Enlèvements de déchets", v: levs.length, st: ST.tInt, sub: `${nT("4flux")} benne(s) 4 flux · ${nT("cables")} départ(s) câbles` + (bacs ? ` · ${bacs} bac(s) tout-venant` : "") },
+          { lab: "Tonnes évacuées (pesées)", v: r1(tonnes), st: ST.tDec, sub: `${pesees} pesée(s) reçue(s)` },
           { lab: "Taux de valorisation", v: tonnes ? valo / tonnes : 0, st: ST.tPct, sub: `${fr(valo)} t valorisées, calculé sur les flux pesés` },
           { lab: "Pesées manquantes", v: missing, st: ST.tInt, sub: missing ? "tickets de pesée à saisir" : "tous les tickets sont saisis", warn: missing > 0 },
           { lab: "BSD émis", v: bsds.length, st: ST.tInt, sub: `${bsdOk} soldé(s) · ${bsds.length - bsdOk} en attente`, warn: bsds.length > bsdOk }
@@ -1784,6 +1913,13 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
             { lab: "Engins présents dans le mois", v: E.length, st: ST.tInt, sub: `${E.filter(e => e.arrived).length} arrivé(s) · ${E.filter(e => e.left).length} parti(s) · ${inc} contrôle(s) incomplet(s)`, warn: inc > 0 },
             { lab: "VGP dépassées", v: bad, st: ST.tInt, sub: soon ? `+ ${soon} à faire avant un mois` : "aucune VGP proche de l'échéance", warn: bad > 0 });
           hz.eng = E;
+        }
+        if (hse.gnr) {
+          const F = hse.gnr, pct = F.cap ? F.stockFin / F.cap : 0;
+          hTiles.push(
+            { lab: "GNR consommé (L)", v: Math.round(F.sorti), st: ST.tInt, sub: `${F.pleins.length} plein(s) · ${F.nonEnreg ? Math.round(F.nonEnreg) + " L non enregistrés" : "tous les pleins enregistrés"}`, warn: F.nonEnreg > 0 },
+            { lab: "Stock de la cuve en fin de mois (L)", v: Math.max(0, Math.round(F.stockFin)), st: ST.tInt, sub: `${Math.round(pct * 100)} % de ${F.cap} L · ${F.ops.filter(o => o.kind === "liv").length} livraison(s) dans le mois`, warn: pct < 0.2 });
+          hz.gnr = F;
         }
       }
 
@@ -1940,7 +2076,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
           pput(r, 1, fromKey(l.date), ST.date); pput(r, 2, l.lab, ST.text); pput(r, 3, l.dd ? "Dangereux" : "Non dangereux", l.dd ? ST.warn : ST.num);
           pput(r, 4, l.presta, ST.text); pput(r, 5, l.bon || "", l.type === "4flux" && !l.bon ? ST.warn : ST.num);
           pput(r, 6, l.tonnes != null ? l.tonnes : "", ST.dec2); pput(r, 7, st, st === "Pesée en attente" ? ST.warn : ST.num);
-          pput(r, 8, l.type === "4flux" && l.flux ? Object.entries(l.flux).map(([f, t]) => `${f} ${frt(t)}`).join(" · ") : "", ST.text);
+          pput(r, 8, l.type === "4flux" && l.tonnes != null ? (l.flux && Object.keys(l.flux).length ? Object.entries(l.flux).map(([f, t]) => `${f} ${frt(t)}`).join(" · ") : "Total seulement, non détaillé") : "", ST.text);
           pput(r, 9, l.tonnes != null || !l.needs ? DEV[(l.items[0] || {}).devenir] || "" : "", ST.text); pput(r, 10, l.bsd || "", ST.num);
           pput(r, 11, l.bsd ? (l.bsdSolde ? "Oui" : "Non") : "", l.bsd && !l.bsdSolde ? ST.warn : ST.num); pht(r, l.type === "4flux" && l.flux ? 32 : 18); r++;
         });
@@ -2020,12 +2156,52 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
         if (!hz.eng.length) G.push({ cells: [["Aucun engin sur la période.", ST.text]] });
         gSheet = { name: "Engins", xml: sheetXml({ rows: G, cols: [26, 26, 20, 13, 12, 12, 13, 11, 13, 20, 34], freezeRow: 4, filter: `A4:K${Math.max(G.length, 4)}`, merges: ["A1:K1", "A2:K2"] }), draw: [] };
       }
+      let fSheet = null;
+      if (hz && hz.gnr) {
+        const F = hz.gnr, R = Math.round, dT = t => fromKey(dayKey(new Date(t))), dd = t => new Date(t).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
+        const W = [
+          { cells: [[`Carburant GNR — ${site || "Chantier"}`, ST.title]], ht: 24 },
+          { cells: [[`${periodLabel} · cuve de ${F.cap} L · litres lus sur le compteur totalisateur du pistolet · exporté le ${exported}`, ST.sub]] },
+          { cells: [] }
+        ], fm = ["A1:J1", "A2:J2"];
+        const sect = t => { W.push({ cells: [] }); W.push({ cells: [[t, ST.sect]], ht: 22 }); fm.push(`A${W.length}:J${W.length}`); };
+        const kv = (k, v, warn) => { W.push({ cells: [[k, ST.text], ["", ST.text], ["", ST.text], ["", ST.text], [v, warn ? ST.warn : ST.num], ["", warn ? ST.warn : ST.num]], ht: 18 }); fm.push(`A${W.length}:D${W.length}`, `E${W.length}:F${W.length}`); };
+        const pct = F.cap ? F.stockFin / F.cap : 0, e = F.lastJ ? F.lastJ.jauge - F.lastJ.calc : null;
+        sect("Synthèse du mois");
+        kv("Capacité de la cuve", `${F.cap} L`);
+        if (F.miseEnService) kv("Mise en service de la cuve", new Date(F.miseEnService).toLocaleDateString("fr-FR"));
+        kv("Stock en début de mois (calculé)", `${R(F.stockDeb)} L`);
+        kv("Livraisons du mois", `${F.ops.filter(o => o.kind === "liv").length} · ${R(F.livL)} L`);
+        kv("GNR sorti (compteur du pistolet)", `${R(F.sorti)} L`);
+        kv("dont pleins enregistrés", `${R(F.enreg)} L · ${F.pleins.length} plein(s)`);
+        kv("dont sorties non enregistrées", `${R(F.nonEnreg)} L`, F.nonEnreg > 0);
+        kv("Stock en fin de mois (calculé)", `${R(F.stockFin)} L · ${R(pct * 100)} %`, pct < 0.2);
+        kv("Relevé de jauge de fin de mois", F.lastJ ? `${R(F.lastJ.jauge)} L le ${dd(F.lastJ.t)}` : "Non fait", !F.lastJ);
+        if (F.lastJ) kv("Écart jauge / stock calculé", `${e >= 0 ? "+" : ""}${R(e)} L`, Math.abs(e) > F.cap * 0.05);
+        sect("Consommation par engin");
+        W.push({ cells: [["", 0], ["", 0], ...["Engin", "Gestion (entreprise)", "Pleins", "Litres", "Heures moteur", "Consommation (L/h)"].map(h => [h, ST.head])], ht: 28 });
+        F.byEng.forEach(b => W.push({ cells: [["", 0], ["", 0], [b.nom, ST.text], [b.scope, ST.text], [b.n, ST.num], [R(b.l), ST.num], b.dh ? [R(b.dh * 10) / 10, ST.dec1] : ["—", ST.num], b.dh ? [R(b.lh / b.dh * 10) / 10, ST.dec1] : ["—", ST.num]], ht: 18 }));
+        if (!F.byEng.length) W.push({ cells: [["", 0], ["", 0], ["Aucun plein dans le mois.", ST.text]] });
+        sect("Journal des pleins");
+        W.push({ cells: ["Date", "Heure", "Engin", "Gestion (entreprise)", "Compteur départ", "Compteur fin", "Litres", "Compteur horaire (h)", "Servi par", "Remarque"].map(h => [h, ST.head]), ht: 30 });
+        [...F.pleins.map(p => ({ t: p.t, p })), ...F.gaps.map(g => ({ t: g.to - 1, g }))].sort((a, b) => a.t - b.t).forEach(({ p, g }) => W.push(p ?
+          { cells: [[dT(p.t), ST.date], [hhmm(p.t), ST.num], [p.engNom, ST.text], [p.scope, ST.text], [p.idxDeb, ST.num], [p.idxFin, ST.num], [p.litres, ST.num], [p.heures, ST.num], [p.par, ST.text], ["", ST.text]], ht: 18 } :
+          { cells: [[dT(g.to), ST.date], ["", ST.num], ["Sortie non enregistrée", ST.warn], ["", ST.text], ["", ST.num], ["", ST.num], [R(g.l), ST.warn], ["", ST.num], ["", ST.text], [`Compteur avancé sans plein saisi entre le ${dd(g.from)} et le ${dd(g.to)}`, ST.warn]], ht: 18 }));
+        if (!F.pleins.length && !F.gaps.length) W.push({ cells: [["Aucun plein dans le mois.", ST.text]] });
+        sect("Livraisons et relevés de jauge");
+        W.push({ cells: ["Date", "Heure", "Type", "Fournisseur", "N° bon de livraison", "Jauge relevée (L)", "Litres livrés", "Stock calculé (L)", "Écart jauge (L)", "Remarque"].map(h => [h, ST.head]), ht: 30 });
+        F.ops.forEach(o => { const ec = o.jauge - o.calc, big = Math.abs(ec) > F.cap * 0.05;
+          W.push({ cells: [[dT(o.t), ST.date], [hhmm(o.t), ST.num], [o.kind === "liv" ? "Livraison" : "Relevé de jauge", ST.text], [o.fourn || "", ST.text], [o.bl || "", ST.num], [o.jauge, ST.num], [o.kind === "liv" ? o.litres : "", ST.num], [R(o.calc), ST.num], [(ec >= 0 ? "+" : "") + R(ec), big ? ST.warn : ST.num], [big ? "Écart de plus de 5 % de la cuve" : o.kind === "liv" ? "Jauge avant livraison" : "", big ? ST.warn : ST.text]], ht: 18 }); });
+        if (!F.ops.length) W.push({ cells: [["Aucune livraison ni relevé dans le mois.", ST.text]] });
+        fSheet = { name: "Carburant GNR", xml: sheetXml({ rows: W, cols: [12, 8, 26, 20, 14, 13, 11, 15, 20, 40], merges: fm }), draw: [] };
+      }
       // ================= Assemblage =================
       const sheets = [
         { name: "Tableau de bord", xml: sheetXml({ rows: D, cols: dCols, merges, selected: !cover, grid: false, drawing: dDraw.length > 0, scale: hTiles ? 62 : 76, breakAfter: chartTop + chartRows }), draw: dDraw },
         ...(pSheet ? [pSheet] : []),
         ...(eSheet ? [eSheet] : []),
         ...(gSheet ? [gSheet] : []),
+        ...(fSheet ? [fSheet] : []),
         { name: "Historique", xml: sheetXml({ rows: hRows, cols: hCols, freezeRow: 4, filter: `A4:N${Math.max(hLast, 4)}`, drawing: hDraw.length > 0, merges: ["A1:N1", "A2:N2"] }), draw: hDraw },
         { name: "Synthèse sociétés", xml: sheetXml({ rows: syn, cols: [12, 24, 11, 12, 14, 17, 18], freezeRow: 1, filter: `A1:G${dayEnd}` }), draw: [] },
         { name: "Titres et habilitations", xml: sheetXml({ rows: tRows, cols: [18, 15, 20, 22, 30, 14, 14, 14, 24, 14], freezeRow: 4, filter: `A4:J${Math.max(tLast, 4)}`, merges: ["A1:J1", "A2:J2"] }), draw: [] }
@@ -2185,11 +2361,9 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
   function backupReminder() {
     if (!S.canWrite) return;
     const has = S.people.length > 0;
-    if (!has || !$("evening").hidden) { showBanner(""); return; }
     const days = lastBackup ? Math.floor((Date.now() - lastBackup) / 86400000) : null;
-    if (days === null) showBanner("Aucune sauvegarde envoyée. Touche RÉGLAGES puis « Envoyer la sauvegarde » pour mettre le registre à l'abri.");
-    else if (days >= 7) showBanner(`Dernière sauvegarde il y a ${days} jours. Réglages → « Envoyer la sauvegarde ».`);
-    else showBanner("");
+    const msg = !has ? "" : days === null ? "Aucune sauvegarde envoyée : envoie-la pour mettre le registre à l'abri." : days >= 7 ? `Dernière sauvegarde il y a ${days} jours : pense à l'envoyer.` : "";
+    $("bkWarn").textContent = msg; $("bkWarn").hidden = !msg; $("navSet").classList.toggle("alert", !!msg);
   }
   $("bkSave").addEventListener("click", async () => {
     try { await S.db.doc("config/sauvegarde").set({ last: Date.now() }); } catch {}
@@ -2378,7 +2552,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     if (!rows.length) return null;
     const xlsx = { name: `tableau_de_bord_${safeName()}_${m}.xlsx`, type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       data: XLSXW.build({ site: S.site, periodLabel: monthLabel(m), rows, helpers: { fromKey, hhmm, byId: S.byId, dayKey }, month: m, logos: [S.logos.entreprise, S.logos.partenaire, S.logos.client],
-        cover: S.rapport, hse: { qhs: S.qhs.filter(q => q.date.slice(0, 7) === m), freq: QH_FREQ, ev: await evtReport(m), eng: enginsReport(m),
+        cover: S.rapport, hse: { qhs: S.qhs.filter(q => q.date.slice(0, 7) === m), freq: QH_FREQ, ev: await evtReport(m), eng: enginsReport(m), gnr: gnrReport(m),
           levees: S.levees.filter(l => l.date.slice(0, 7) === m).map(l => ({ ...l, lab: levLab(l), type: levType(l), needs: needsPesee(l), items: levItems(l) })) } }) };
     return { xlsx };
   }
@@ -2556,7 +2730,13 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
   // Détail par filière (pour le rapport) : la benne 4 flux compte pour 4 filières
   const levItems = l => {
     const t = levType(l);
-    if (t === "4flux") return FLUX4.map(f => ({ filiere: f, dd: false, t: l.flux ? (l.flux[f] ?? 0) : null, devenir: "matiere", needs: true }));
+    if (t === "4flux") {
+      if (l.tonnes == null) return FLUX4.map(f => ({ filiere: f, dd: false, t: null, devenir: "matiere", needs: true }));
+      const fx = l.flux || {}, out = FLUX4.filter(f => fx[f] != null).map(f => ({ filiere: f, dd: false, t: fx[f], devenir: "matiere", needs: true }));
+      const rest = Math.round((l.tonnes - out.reduce((a, x) => a + x.t, 0)) * 100) / 100;
+      if (rest > 0.004) out.push({ filiere: "Benne 4 flux (non détaillé)", dd: false, t: rest, devenir: "matiere", needs: true });
+      return out;
+    }
     if (t === "tv") return [{ filiere: "Tout-venant (bac 240 L)", dd: false, t: null, devenir: "elimination", needs: false }];
     if (t === "cables") return [{ filiere: "Câbles", dd: false, t: l.tonnes, devenir: "matiere", needs: true }];
     return [{ filiere: l.filiere, dd: true, t: l.tonnes, devenir: l.devenir || (FIL[l.filiere] || {}).dev || "elimination", needs: true }];
@@ -2579,22 +2759,21 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     if (Date.now() < hseUntil) { paintHse(); $("dlgHse").showModal(); return; }
     $("pinInput").value = ""; $("pinMsg").textContent = ""; $("dlgPin").showModal(); setTimeout(() => $("pinInput").focus(), 50);
   }
-  $("hseOpen").addEventListener("click", () => { $("dlgLogos").close(); openHse(); });
   let pinNext = null;
   function askCode(next) {
     if (Date.now() < hseUntil) { next(); return; }
     pinNext = next; $("tPin").textContent = "Code du responsable de site";
     $("pinInput").value = ""; $("pinMsg").textContent = ""; $("dlgPin").showModal(); setTimeout(() => $("pinInput").focus(), 50);
   }
-  $("dlgPin").addEventListener("close", () => { pinNext = null; $("tPin").textContent = "Espace conducteur"; });
+  $("dlgPin").addEventListener("close", () => { pinNext = null; $("tPin").textContent = "Code responsable"; });
   $("formPin").addEventListener("submit", e => {
     e.preventDefault();
     if ($("pinInput").value !== HSE_CODE) { $("pinMsg").textContent = "Code incorrect."; $("pinInput").value = ""; return; }
     hseUntil = Date.now() + 15 * 60000;
     const next = pinNext; $("dlgPin").close();
-    if (next) next(); else { paintHse(); $("dlgHse").showModal(); }
+    if (next) next();
   });
-  $("hLock").addEventListener("click", () => { hseUntil = 0; $("dlgHse").close(); toast("Espace conducteur verrouillé."); });
+  $("hLock").addEventListener("click", () => { hseUntil = 0; toast("Verrouillé : le code sera redemandé."); });
 
   // ---- Tableau de bord de l'espace conducteur
   function monthHse(m) {
@@ -2608,17 +2787,22 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     const prevus = QH_FREQ;
     const pend = S.levees.filter(l => needsPesee(l) && l.tonnes == null), bsd = S.levees.filter(l => l.bsd && !l.bsdSolde);
     const k = (v, lab, warn) => el("div", { class: "hk" + (warn ? " warn" : "") }, el("b", { text: v }), el("span", { text: lab }));
-    paintEvts(); paintEngins();
+    paintEvts(); paintEngins(); paintGnrHse();
     const engOn = S.engins.filter(e => engOnSite(e)), vgpBad = engOn.filter(e => vgpState(e) !== "ok").length;
-    $("hseKpis").replaceChildren(
+    $("kEG").replaceChildren(
       k(String(engOn.length), "Engins sur le chantier"),
       k(String(vgpBad), "VGP à faire / dépassées", vgpBad > 0),
+      k(S.cuve ? fL(Math.max(0, stockAt(Date.now()))) : "—", "Cuve GNR (estimé)", !!S.cuve && stockAt(Date.now()) < S.cuve.cap * GNR_LOW));
+    $("kQh").replaceChildren(
       k(String(h.qhs.length), `¼ h sécu ce mois (objectif ≥ ${prevus})`, h.qhs.length < prevus),
-      k(h.pres ? Math.round(h.em / h.pres * 100) + " %" : "—", "Participation"),
+      k(h.pres ? Math.round(h.em / h.pres * 100) + " %" : "—", "Participation"));
+    $("kLev").replaceChildren(
       k(String(pend.length), "Pesées en attente", pend.length > 0),
-      k(String(bsd.length), "BSD à solder", bsd.length > 0),
+      k(String(bsd.length), "BSD à solder", bsd.length > 0));
+    $("kEvt").replaceChildren(
       k(String(S.evts.filter(e => e.date.slice(0, 7) === m).length), "Événements ce mois"),
       k(joursSansAT(S.today) == null ? "—" : String(joursSansAT(S.today)), "Jours sans accident avec arrêt"));
+    paintDots();
     const none = t => el("div", { class: "hnone", text: t });
     $("hPending").replaceChildren(...(pend.length ? pend.sort((a, b) => a.ts - b.ts).map(l => el("button", { class: "hitem pend", type: "button", onclick: () => openPes(l) },
       el("div", { class: "who" }, el("div", { class: "n", text: levLab(l) }), el("div", { class: "s", text: `Enlèvement du ${shortD(l.date)} · ${l.presta}${l.bon ? " · bordereau " + l.bon : ""}` })),
@@ -2716,7 +2900,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
       ...abs.map(p => el("div", { class: "hitem pend" }, el("div", { class: "who" }, el("div", { class: "n", text: `${p.nom} ${p.prenom}` }), el("div", { class: "s", text: p.societe })))));
     $("dlgQhDet").showModal();
   }
-  $("qdSend").addEventListener("click", () => { $("dlgQhDet").close(); $("dlgHse").close(); openSend("qh"); });
+  $("qdSend").addEventListener("click", () => { document.querySelectorAll("dialog[open]").forEach(d => d.close()); openSend("qh"); });
 
   // ---- PDF d'émargement du quart d'heure (A4 portrait)
   async function buildQhPdf(q) {
@@ -2775,7 +2959,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
 
   // ---- Enlèvement de déchets (jour J) et pesée (J+1 / J+2)
   let lev = null;
-  $("levType").append(...LEV_TYPES.map(([k, t, sub]) => el("button", { class: "ecat", type: "button", "aria-pressed": "false", "data-k": k,
+  $("levType").append(...LEV_TYPES.filter(t => t[0] !== "tv").map(([k, t, sub]) => el("button", { class: "ecat", type: "button", "aria-pressed": "false", "data-k": k,
     onclick: e => { lev.type = k; pressOne($("levType"), e.currentTarget); paintLevForm(); } }, t, el("small", { text: sub }))));
   FILIERES.forEach(f => $("levFilDD").append(el("button", { class: "qchip dd", type: "button", "aria-pressed": "false", text: f.k,
     onclick: e => { pressOne($("levFilDD"), e.currentTarget); lev.filiere = f.k; } })));
@@ -2817,10 +3001,10 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     curLev = l; const t = levType(l);
     $("pesWhat").textContent = levLab(l);
     $("pesSub").textContent = `Enlèvement du ${longDate(fromKey(l.date))} à ${hhmm(l.ts)} · ${l.presta}${l.bon ? " · bordereau " + l.bon : ""}${l.bsd ? " · " + l.bsd : ""}`;
-    $("pes4").hidden = t !== "4flux"; $("pesTBox").hidden = t === "4flux" || t === "tv"; $("pesDevBox").hidden = t !== "dd";
+    $("pes4").hidden = $("pes4L").hidden = t !== "4flux"; $("pesTBox").hidden = t === "tv"; $("pesDevBox").hidden = t !== "dd";
     $("formPes").querySelector('button[type="submit"]').hidden = t === "tv";
     $("pes4").querySelectorAll("input").forEach(i => { i.value = l.flux && l.flux[i.dataset.flux] != null ? l.flux[i.dataset.flux] : ""; });
-    $("pesT").value = l.tonnes != null && t !== "4flux" ? l.tonnes : ""; $("pesMsg").textContent = t === "tv" ? "Bac tout-venant : pas de pesée à saisir." : "";
+    $("pesT").value = l.tonnes != null ? l.tonnes : ""; $("pesMsg").textContent = t === "tv" ? "Bac tout-venant : pas de pesée à saisir." : "";
     const def = l.devenir || (FIL[l.filiere] || {}).dev || "elimination";
     $("pesDev").replaceChildren(...Object.entries(DEVENIR).map(([k, tx]) => el("button", { class: "tog", type: "button", "aria-pressed": String(k === def), "data-dev": k,
       onclick: e => pressOne($("pesDev"), e.currentTarget) }, el("span", { class: "box", text: "✓" }), el("span", { text: tx }))));
@@ -2830,10 +3014,13 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     e.preventDefault();
     const t = levType(curLev);
     if (t === "4flux") {
+      const tot = num($("pesT").value);
+      if (!(tot > 0)) { $("pesMsg").textContent = "Saisis le tonnage total du ticket de pesée."; return; }
       const flux = {}; let ok = true, sum = 0;
-      $("pes4").querySelectorAll("input").forEach(i => { const v = i.value.trim() === "" ? 0 : num(i.value); if (v == null || v < 0) ok = false; else { flux[i.dataset.flux] = Math.round(v * 100) / 100; sum += v; } });
-      if (!ok || !(sum > 0)) { $("pesMsg").textContent = "Saisis le tonnage de chaque flux (0 si vide)."; return; }
-      await S.db.doc("levees/" + curLev.id).update({ flux, tonnes: Math.round(sum * 100) / 100, devenir: "matiere" });
+      $("pes4").querySelectorAll("input").forEach(i => { if (i.value.trim() === "") return; const v = num(i.value); if (v == null || v < 0) ok = false; else { flux[i.dataset.flux] = Math.round(v * 100) / 100; sum += v; } });
+      if (!ok) { $("pesMsg").textContent = "Le tonnage d'une matière n'est pas valide."; return; }
+      if (sum > tot + 0.01) { $("pesMsg").textContent = `Le détail (${fmtT(sum)} t) dépasse le total du ticket (${fmtT(tot)} t).`; return; }
+      await S.db.doc("levees/" + curLev.id).update({ flux, tonnes: Math.round(tot * 100) / 100, devenir: "matiere" });
     } else {
       const v = num($("pesT").value);
       if (!(v > 0)) { $("pesMsg").textContent = "Saisis le tonnage du ticket de pesée."; return; }
@@ -2935,6 +3122,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     b.textContent = [bad.length ? `⚠ VGP dépassée : ${bad.map(e => e.nom).join(", ")}. Ne pas utiliser sans vérification.` : "",
       soon.length ? `VGP à faire avant un mois : ${soon.map(e => `${e.nom} (${fromKey(vgpDue(e)).toLocaleDateString("fr-FR")})`).join(", ")}.` : ""].filter(Boolean).join("  ·  ");
     b.hidden = !b.textContent;
+    paintDots();
   }
   // Données du rapport mensuel : engins présents au moins un jour dans le mois
   function enginsReport(m) {
@@ -2946,6 +3134,230 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
         st: vgpState(e, endK), arrived: e.arr >= first, left: !!e.dep && e.dep <= last, miss: chkMissing(e).map(c => ENG_CHK.find(x => x[0] === c)[1]) };
     });
   }
+
+  // ---------- Carburant GNR : une cuve par chantier, compteur totalisateur sur le pistolet
+  S.cuve = null; S.gnr = []; S.cuveOps = [];
+  const GNR_LOW = 0.2;            // alerte sous 20 % de la capacité
+  const numIn = v => { const n = parseFloat(String(v ?? "").replace(/[\s  ]/g, "").replace(",", ".")); return isFinite(n) ? n : NaN; };
+  const fL = v => Math.round(v).toLocaleString("fr-FR") + " L";
+  const fIdx = v => String(Math.round(v * 10) / 10).replace(".", ",");
+  const gnrSorted = () => S.gnr.slice().sort((a, b) => a.t - b.t);
+  const idxAt = t => S.gnr.reduce((m, p) => p.t <= t ? Math.max(m, p.idxFin) : m, S.cuve ? S.cuve.idx0 : 0);
+  function stockAt(t) {
+    const c = S.cuve; if (!c) return 0;
+    const liv = S.cuveOps.filter(o => o.kind === "liv" && o.t <= t).reduce((a, o) => a + o.litres, 0);
+    return c.stock0 + liv - (idxAt(t) - c.idx0);
+  }
+  // Sorties non enregistrées : le compteur a avancé entre deux pleins saisis
+  function gnrGaps() {
+    if (!S.cuve) return [];
+    let prev = S.cuve.idx0, prevT = S.cuve.at; const g = [];
+    for (const p of gnrSorted()) { if (p.idxDeb - prev > 0.5) g.push({ from: prevT, to: p.t, l: p.idxDeb - prev }); prev = Math.max(prev, p.idxFin); prevT = p.t; }
+    return g;
+  }
+  const dShort = t => new Date(t).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
+  function paintCuve() {
+    const c = S.cuve, box = $("cuveBox"), b = $("gnrBanner");
+    if (!c) { box.classList.remove("low"); box.replaceChildren(el("b", { text: "Cuve GNR" }), el("span", { class: "t", text: "Pas encore mise en service : touche « Mettre la cuve en service » ci-dessous." })); b.hidden = true; paintDots(); return; }
+    const st = Math.max(0, stockAt(Date.now())), pct = c.cap ? st / c.cap : 0, low = pct < GNR_LOW;
+    const last = gnrSorted().pop();
+    box.classList.toggle("low", low);
+    box.replaceChildren(el("b", { text: `Cuve GNR : environ ${fL(st)} · ${Math.round(pct * 100)} %` }),
+      el("div", { class: "bar" }, el("i", { style: `width:${Math.max(0, Math.min(100, Math.round(pct * 100)))}%` })),
+      el("span", { class: "t", text: `Capacité ${fL(c.cap)}` + (last ? ` · dernier plein : ${last.engNom}, ${fL(last.litres)} le ${dShort(last.t)}` : "") }));
+    b.textContent = low ? `⛽ Cuve GNR sous 20 % : environ ${fL(st)} restants. Penser à commander du GNR.` : "";
+    b.hidden = !low;
+    if ($("dlgEG").open) paintGnrHse();
+    paintDots();
+  }
+  // ---- Prise de carburant (code du responsable)
+  let gnr = null;
+  $("btnGnr").addEventListener("click", () => askCode(() => openGnr(null)));
+  function openGnr(ex) {
+    if (!S.cuve) { toast("Mets d'abord la cuve en service : Engins · GNR → Réglages de la cuve."); return; }
+    const on = S.engins.filter(e => engOnSite(e) || (ex && e.id === ex.eng)).sort((a, b) => a.nom.localeCompare(b.nom));
+    if (!on.length) { toast("Aucun engin sur le chantier : déclare d'abord l'engin (Engins · GNR → Arrivée d'un engin)."); return; }
+    gnr = ex ? { ...ex } : { eng: null };
+    $("tGnr").textContent = ex ? `Plein du ${dShort(ex.t)} à ${hhmm(ex.t)}` : "⛽ Prise de GNR";
+    $("gnrEng").replaceChildren(...on.map(e => el("button", { class: "ecat", type: "button", "aria-pressed": String(e.id === gnr.eng),
+      onclick: ev => { gnr.eng = e.id; pressOne($("gnrEng"), ev.currentTarget); gnrHint(); } }, e.nom, el("small", { text: e.scope + (e.ident ? " · " + e.ident : "") }))));
+    $("gnrDeb").value = fIdx(ex ? ex.idxDeb : idxAt(Infinity)); $("gnrFin").value = ex ? fIdx(ex.idxFin) : "";
+    $("gnrH").value = ex ? fIdx(ex.heures) : ""; $("gnrPar").value = ex ? ex.par : "";
+    const pars = [...new Set(gnrSorted().reverse().map(p => p.par).filter(Boolean))].slice(0, 6);
+    $("gnrPars").replaceChildren(...pars.map(x => el("button", { class: "qchip", type: "button", text: x, onclick: () => { $("gnrPar").value = x; } })));
+    $("gnrMsg").textContent = ""; $("gnrGo").textContent = ex ? "Enregistrer les modifications" : "Enregistrer le plein"; $("gnrDel").hidden = !ex;
+    gnrHint(); $("dlgGnr").showModal();
+  }
+  const prevHeures = (engId, exceptId) => { const l = gnrSorted().filter(p => p.eng === engId && p.id !== exceptId); return l.length ? l[l.length - 1].heures : null; };
+  function gnrHint() {
+    const deb = numIn($("gnrDeb").value), fin = numIn($("gnrFin").value), last = idxAt(Infinity), out = [];
+    if (isFinite(deb) && isFinite(fin) && fin > deb) out.push(`Litres servis : ${fL(fin - deb)}`);
+    if (!gnr.id && isFinite(deb) && deb - last > 0.5) out.push(`⚠ Le compteur est à ${fIdx(deb)} alors que le dernier plein s'est arrêté à ${fIdx(last)} : ${fL(deb - last)} sortis sans être enregistrés. Ils seront signalés dans le rapport.`);
+    if (gnr.eng) { const h = prevHeures(gnr.eng, gnr.id); if (h != null) out.push(`Dernier compteur horaire de cet engin : ${fIdx(h)} h`); }
+    $("gnrLine").textContent = out.join("\n") || "Tape le chiffre affiché sur le compteur du pistolet à la fin du plein.";
+    $("gnrLine").style.whiteSpace = "pre-line";
+  }
+  ["gnrDeb", "gnrFin"].forEach(id => $(id).addEventListener("input", gnrHint));
+  $("formGnr").addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = m => { $("gnrMsg").textContent = m; };
+    const deb = numIn($("gnrDeb").value), fin = numIn($("gnrFin").value), h = numIn($("gnrH").value), par = $("gnrPar").value.trim(), last = idxAt(Infinity);
+    if (!gnr.eng) return err("Choisis l'engin.");
+    if (!isFinite(deb)) return err("Indique le compteur du pistolet au départ.");
+    if (!isFinite(fin)) return err("Indique le chiffre affiché sur le compteur à la fin du plein.");
+    if (fin <= deb) return err("Le compteur de fin doit être supérieur au compteur de départ.");
+    if (!gnr.id && deb < last - 0.5) return err(`Le compteur de départ ne peut pas être inférieur au dernier plein (${fIdx(last)}).`);
+    if (!isFinite(h)) return err("Indique le compteur horaire de l'engin.");
+    const ph = prevHeures(gnr.eng, gnr.id);
+    if (ph != null && h < ph) return err(`Compteur horaire inférieur au dernier plein de cet engin (${fIdx(ph)} h).`);
+    if (!par) return err("Indique le nom de la personne qui sert.");
+    const en = S.engins.find(x => x.id === gnr.eng) || {}, t = gnr.t || Date.now();
+    const data = { eng: gnr.eng, engNom: en.nom || gnr.engNom, scope: en.scope || gnr.scope || "", t, date: dayKey(new Date(t)),
+      idxDeb: Math.round(deb * 10) / 10, idxFin: Math.round(fin * 10) / 10, litres: Math.round((fin - deb) * 10) / 10, heures: Math.round(h * 10) / 10, par };
+    if (gnr.id) await S.db.doc("gnr/" + gnr.id).set(data); else await S.db.collection("gnr").add(data);
+    $("dlgGnr").close(); paintHse();
+    toast(`${fL(data.litres)} de GNR enregistrés pour ${data.engNom}.`);
+  });
+  $("gnrDel").addEventListener("click", async () => { if (!confirm("Supprimer ce plein ?")) return; await S.db.doc("gnr/" + gnr.id).delete(); $("dlgGnr").close(); paintHse(); toast("Plein supprimé."); });
+
+  // ---- Réglages de la cuve (mise en service, capacité)
+  $("hCuveSet").addEventListener("click", () => {
+    const c = S.cuve;
+    $("cuNote").textContent = c ? "Le compteur et le stock de départ ne se modifient qu'en cas d'erreur à la mise en service." : "Mise en service, une seule fois au début du chantier.";
+    $("cuCap").value = c ? fIdx(c.cap) : ""; $("cuIdx").value = c ? fIdx(c.idx0) : ""; $("cuStock").value = c ? fIdx(c.stock0) : "";
+    $("cuDate").value = c ? dayKey(new Date(c.at)) : S.today; $("cuMsg").textContent = ""; $("dlgCuve").showModal();
+  });
+  $("formCuve").addEventListener("submit", async e => {
+    e.preventDefault();
+    const cap = numIn($("cuCap").value), idx0 = numIn($("cuIdx").value), stock0 = numIn($("cuStock").value), d = $("cuDate").value;
+    const err = m => { $("cuMsg").textContent = m; };
+    if (!(cap > 0)) return err("Indique la capacité de la cuve en litres.");
+    if (!isFinite(idx0)) return err("Indique le chiffre du compteur du pistolet.");
+    if (!(stock0 >= 0) || stock0 > cap) return err("Le GNR dans la cuve doit être entre 0 et la capacité.");
+    if (!d) return err("Indique la date de mise en service.");
+    const at = S.cuve && dayKey(new Date(S.cuve.at)) === d ? S.cuve.at : fromKey(d).getTime() + 7 * 3600000;
+    await S.db.doc("config/cuve").set({ cap, idx0, stock0, at });
+    $("dlgCuve").close(); paintHse(); toast("Cuve GNR enregistrée.");
+  });
+
+  // ---- Livraison et relevé de jauge
+  let op = null;
+  function openOp(kind, ex) {
+    if (!S.cuve) { toast("Mets d'abord la cuve en service (Réglages de la cuve)."); return; }
+    op = ex ? { ...ex } : { kind };
+    const liv = op.kind === "liv";
+    $("tOp").textContent = liv ? "Livraison de GNR" : "Relevé de jauge";
+    $("opJLab").textContent = liv ? "Jauge avant livraison (L)" : "Litres lus sur la jauge";
+    $("opLivBox").hidden = !liv;
+    $("opDate").value = ex ? ex.date : S.today; $("opJauge").value = ex && ex.jauge != null ? fIdx(ex.jauge) : "";
+    $("opLit").value = ex && liv ? fIdx(ex.litres) : ""; $("opFourn").value = ex ? ex.fourn || "" : ""; $("opBl").value = ex ? ex.bl || "" : "";
+    const fs = [...new Set(S.cuveOps.map(o => o.fourn).filter(Boolean))];
+    $("opFourns").replaceChildren(...fs.map(x => el("button", { class: "qchip", type: "button", text: x, onclick: () => { $("opFourn").value = x; } })));
+    $("opMsg").textContent = ""; $("opDel").hidden = !ex; opHint(); $("dlgOp").showModal();
+  }
+  const opTime = () => { const d = $("opDate").value; return op.t && op.date === d ? op.t : d === S.today ? Date.now() : fromKey(d).getTime() + 12 * 3600000; };
+  function opHint() {
+    if (!$("opDate").value) { $("opLine").textContent = ""; return; }
+    const calc = stockAt(opTime() - 1) - (op.id && op.kind === "liv" && op.t <= opTime() - 1 ? op.litres : 0), j = numIn($("opJauge").value), lit = numIn($("opLit").value), out = [`Stock calculé par l'appli : environ ${fL(calc)}`];
+    if (isFinite(j)) out.push(`Écart avec la jauge : ${j - calc >= 0 ? "+" : ""}${fL(j - calc)}` + (Math.abs(j - calc) > S.cuve.cap * 0.05 ? " ⚠ écart important (plus de 5 % de la cuve)" : ""));
+    if (op.kind === "liv" && isFinite(j) && isFinite(lit)) out.push(`Après livraison : environ ${fL(j + lit)} (${Math.round((j + lit) / S.cuve.cap * 100)} % de la cuve)`);
+    $("opLine").textContent = out.join("\n"); $("opLine").style.whiteSpace = "pre-line";
+  }
+  ["opDate", "opJauge", "opLit"].forEach(id => $(id).addEventListener("input", opHint));
+  $("hLiv").addEventListener("click", () => openOp("liv"));
+  $("hJauge").addEventListener("click", () => openOp("jauge"));
+  $("formOp").addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = m => { $("opMsg").textContent = m; }, liv = op.kind === "liv";
+    const d = $("opDate").value, j = numIn($("opJauge").value), lit = numIn($("opLit").value), fourn = $("opFourn").value.trim();
+    if (!d) return err("Indique la date.");
+    if (!(j >= 0)) return err(liv ? "Indique les litres lus sur la jauge avant la livraison." : "Indique les litres lus sur la jauge.");
+    if (j > S.cuve.cap) return err("La jauge dépasse la capacité de la cuve.");
+    if (liv && !(lit > 0)) return err("Indique les litres livrés.");
+    if (liv && j + lit > S.cuve.cap * 1.02) return err(`Jauge + livraison (${fL(j + lit)}) dépasse la capacité de la cuve (${fL(S.cuve.cap)}).`);
+    if (liv && !fourn) return err("Indique le fournisseur.");
+    const data = { kind: op.kind, t: opTime(), date: d, jauge: Math.round(j), ...(liv ? { litres: Math.round(lit * 10) / 10, fourn, bl: $("opBl").value.trim() } : {}) };
+    if (op.id) await S.db.doc("cuveOps/" + op.id).set(data); else await S.db.collection("cuveOps").add(data);
+    $("dlgOp").close(); paintHse(); toast(liv ? `Livraison de ${fL(data.litres)} enregistrée.` : "Relevé de jauge enregistré.");
+  });
+  $("opDel").addEventListener("click", async () => { if (!confirm("Supprimer cette ligne ?")) return; await S.db.doc("cuveOps/" + op.id).delete(); $("dlgOp").close(); paintHse(); toast("Supprimé."); });
+
+  // ---- Section « Cuve GNR » de l'espace conducteur
+  function jaugeDue() {   // relevé de fin de mois : les 3 derniers jours du mois
+    const d = fromKey(S.today), lastD = new Date(d.getFullYear(), d.getMonth() + 1, 0), from = dayKey(new Date(lastD.getFullYear(), lastD.getMonth(), lastD.getDate() - 2));
+    return S.today >= from && !S.cuveOps.some(o => o.kind === "jauge" && o.date >= from && o.date.slice(0, 7) === S.today.slice(0, 7));
+  }
+  function paintGnrHse() {
+    const c = S.cuve;
+    ["hLiv", "hJauge"].forEach(id => { $(id).disabled = !c; });
+    $("hCuveSet").textContent = c ? "⚙ Réglages de la cuve" : "⚙ Mettre la cuve en service";
+    if (!c) { $("hCuve").textContent = "Cuve pas encore mise en service : renseigne la capacité, le compteur du pistolet et la jauge de départ."; $("hGnrList").replaceChildren(); return; }
+    const st = stockAt(Date.now()), m = S.today.slice(0, 7), pm = S.gnr.filter(p => p.date.slice(0, 7) === m);
+    $("hCuve").textContent = `Stock estimé : ${fL(Math.max(0, st))} sur ${fL(c.cap)} (${Math.round(st / c.cap * 100)} %) · compteur du pistolet : ${fIdx(idxAt(Infinity))}` +
+      `\nCe mois : ${pm.length} plein(s), ${fL(pm.reduce((a, p) => a + p.litres, 0))}` + (jaugeDue() ? "\n⚠ Relevé de jauge de fin de mois à faire." : "");
+    $("hCuve").style.whiteSpace = "pre-line";
+    const items = [
+      ...gnrSorted().map(p => ({ t: p.t, node: el("button", { class: "hitem", type: "button", onclick: () => openGnr(p) },
+        el("div", { class: "who" }, el("div", { class: "n", text: `${p.engNom} · ${fL(p.litres)}` }), el("div", { class: "s", text: `${dShort(p.t)} à ${hhmm(p.t)} · compteur ${fIdx(p.idxDeb)} → ${fIdx(p.idxFin)} · ${fIdx(p.heures)} h · servi par ${p.par}` })),
+        el("span", { class: "pill on", text: "Plein" })) })),
+      ...gnrGaps().map(g => ({ t: g.to - 1, node: el("div", { class: "hitem pend" },
+        el("div", { class: "who" }, el("div", { class: "n", text: `${fL(g.l)} sortis sans plein enregistré` }), el("div", { class: "s", text: `Entre le ${dShort(g.from)} et le ${dShort(g.to)}` })),
+        el("span", { class: "pill warn", text: "Non enregistré" })) })),
+      ...S.cuveOps.map(o => ({ t: o.t, node: el("button", { class: "hitem", type: "button", onclick: () => openOp(o.kind, o) },
+        el("div", { class: "who" }, el("div", { class: "n", text: o.kind === "liv" ? `Livraison · ${fL(o.litres)}` : `Relevé de jauge · ${fL(o.jauge)}` }),
+          el("div", { class: "s", text: `${dShort(o.t)}` + (o.kind === "liv" ? ` · ${o.fourn}${o.bl ? " · BL " + o.bl : ""} · jauge avant ${fL(o.jauge)}` : ` · stock calculé ${fL(stockAt(o.t))}`) })),
+        el("span", { class: "pill " + (o.kind === "liv" ? "on" : "soon"), text: o.kind === "liv" ? "Livraison" : "Jauge" })) }))
+    ].sort((a, b) => b.t - a.t).slice(0, 10);
+    $("hGnrList").replaceChildren(...(items.length ? items.map(i => i.node) : [el("div", { class: "hnone", text: "Aucun plein enregistré." })]));
+  }
+  // ---- Données du rapport mensuel
+  function gnrReport(m) {
+    const c = S.cuve; if (!c) return null;
+    const d0 = fromKey(m + "-01"), start = d0.getTime(), end = new Date(d0.getFullYear(), d0.getMonth() + 1, 1).getTime() - 1;
+    if (c.at > end) return null;
+    const endT = Math.min(end, Date.now()), inM = t => t >= start && t <= end, all = gnrSorted();
+    const pleins = all.filter(p => inM(p.t)), gaps = gnrGaps().filter(g => inM(g.to));
+    const ops = S.cuveOps.filter(o => inM(o.t)).sort((a, b) => a.t - b.t).map(o => ({ ...o, calc: stockAt(o.t - 1) }));
+    const by = {}, lastH = {};
+    for (const p of all) {
+      const pr = lastH[p.eng];
+      if (inM(p.t)) { const b = by[p.eng] || (by[p.eng] = { nom: p.engNom, scope: p.scope, n: 0, l: 0, lh: 0, dh: 0 });
+        b.n++; b.l += p.litres; if (pr != null && p.heures > pr) { b.lh += p.litres; b.dh += p.heures - pr; } }
+      lastH[p.eng] = p.heures;
+    }
+    const fresh = c.at >= start;
+    return { cap: c.cap, miseEnService: fresh ? c.at : null, stockDeb: fresh ? c.stock0 : stockAt(start - 1), stockFin: stockAt(endT),
+      sorti: idxAt(endT) - (fresh ? c.idx0 : idxAt(start - 1)), enreg: pleins.reduce((a, p) => a + p.litres, 0), nonEnreg: gaps.reduce((a, g) => a + g.l, 0),
+      livL: ops.filter(o => o.kind === "liv").reduce((a, o) => a + o.litres, 0), pleins, gaps, ops, byEng: Object.values(by).sort((a, b) => b.l - a.l),
+      lastJ: ops.filter(o => o.kind === "jauge").pop() || null };
+  }
+
+  // ---------- Navigation : icônes en haut à droite
+  function paintDots() {
+    const engBad = S.engins.some(e => engOnSite(e) && vgpState(e) === "exp");
+    const low = !!S.cuve && stockAt(Date.now()) < S.cuve.cap * GNR_LOW;
+    $("navEG").classList.toggle("alert", engBad || low);
+    $("egTabEng").textContent = `Engins (${S.engins.filter(e => engOnSite(e)).length})`;
+    $("egTabCar").textContent = low ? "Carburant ⚠" : "Carburant";
+    $("navLev").classList.toggle("alert", S.levees.some(l => (needsPesee(l) && l.tonnes == null) || (l.bsd && !l.bsdSolde)));
+    $("navEvt").classList.toggle("alert", S.evts.some(e => e.cat === "aaa" && e.jours == null));
+    $("navQh").classList.toggle("alert", +S.today.slice(8) >= 15 && !S.qhs.some(q => q.date.slice(0, 7) === S.today.slice(0, 7)));
+  }
+  function egTab(k) { ["Eng", "Car"].forEach(x => { $("egTab" + x).setAttribute("aria-selected", String(x === k)); $("egPan" + x).hidden = x !== k; }); }
+  $("egTabEng").addEventListener("click", () => egTab("Eng"));
+  $("egTabCar").addEventListener("click", () => egTab("Car"));
+  function openEG() { paintHse(); paintCuve(); $("dlgEG").showModal(); }
+  $("navEG").addEventListener("click", openEG);
+  const openPage = id => { paintHse(); $(id).showModal(); };
+  $("navQh").addEventListener("click", () => openPage("dlgPQh"));
+  $("navLev").addEventListener("click", () => openPage("dlgPLev"));
+  $("navEvt").addEventListener("click", () => openPage("dlgPEvt"));
+  $("navSet").addEventListener("click", () => $("btnLogos").click());
+  // Page consultable par tous : toute action demande le code responsable (valable 15 min)
+  ["formEG", "formPQh", "formPLev", "formPEvt"].forEach(id => $(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.matches(".x,[data-close],.egtab") || Date.now() < hseUntil) return;
+    e.preventDefault(); e.stopImmediatePropagation(); askCode(() => b.click());
+  }, true));
 
   // ---------- Événements HSE (déclarés dans l'espace conducteur)
   const EVT_CATS = [
@@ -3028,10 +3440,13 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     db.doc("config/sauvegarde").onSnapshot(s => { lastBackup = (s.exists && s.data().last) || 0; backupReminder(); }, () => {});
     db.doc("config/envoi").onSnapshot(s => { lastSent = (s.exists && s.data().last) || 0; eveningCheck(); }, () => {});
     db.collection("personnes").onSnapshot(s => { S.people = s.docs.map(d => ({ id: d.id, ...d.data() })); S.byId = Object.fromEntries(S.people.map(p => [p.id, p])); render(); backupReminder(); if ($("dlgIn").open) refreshAcc(); }, () => {});
-    db.collection("qhs").onSnapshot(s => { S.qhs = s.docs.map(d => ({ id: d.id, ...d.data() })); if ($("dlgHse").open) paintHse(); }, () => {});
-    db.collection("levees").onSnapshot(s => { S.levees = s.docs.map(d => ({ id: d.id, ...d.data() })); if ($("dlgHse").open) paintHse(); }, () => {});
-    db.collection("engins").onSnapshot(s => { S.engins = s.docs.map(d => ({ id: d.id, ...d.data() })); paintEngins(); if ($("dlgHse").open) paintHse(); }, () => {});
-    db.collection("evts").onSnapshot(s => { S.evts = s.docs.map(d => ({ id: d.id, ...d.data() })); if ($("dlgHse").open) paintHse(); }, () => {});
+    db.collection("qhs").onSnapshot(s => { S.qhs = s.docs.map(d => ({ id: d.id, ...d.data() })); paintHse(); }, () => {});
+    db.collection("levees").onSnapshot(s => { S.levees = s.docs.map(d => ({ id: d.id, ...d.data() })); paintHse(); }, () => {});
+    db.collection("engins").onSnapshot(s => { S.engins = s.docs.map(d => ({ id: d.id, ...d.data() })); paintEngins(); paintHse(); }, () => {});
+    db.doc("config/cuve").onSnapshot(s => { S.cuve = (s.exists && s.data()) || null; paintCuve(); }, () => {});
+    db.collection("gnr").onSnapshot(s => { S.gnr = s.docs.map(d => ({ id: d.id, ...d.data() })); paintCuve(); }, () => {});
+    db.collection("cuveOps").onSnapshot(s => { S.cuveOps = s.docs.map(d => ({ id: d.id, ...d.data() })); paintCuve(); }, () => {});
+    db.collection("evts").onSnapshot(s => { S.evts = s.docs.map(d => ({ id: d.id, ...d.data() })); paintHse(); }, () => {});
     db.collection("pointages").get().then(s => { S.firstDay = s.docs.map(d => d.data().date).sort()[0] || null; }).catch(() => {});
     subToday(); setView(S.view); paintSite(); render();
   })();

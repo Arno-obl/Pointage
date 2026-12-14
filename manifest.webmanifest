@@ -1,7 +1,7 @@
 {
-  "name": "Pointage chantier",
-  "short_name": "Pointage",
-  "description": "Registre de présence chantier hors ligne",
+  "name": "eQuality",
+  "short_name": "eQuality",
+  "description": "Suivi de chantier hors ligne : présences, engins, GNR, HSE",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

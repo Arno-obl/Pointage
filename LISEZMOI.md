@@ -40,6 +40,14 @@ Alternative : GitHub Pages, ou un serveur web Ensio en HTTPS (demander au servic
 - Si la personne part en fin de journée sans être revenue, son départ définitif (avec signature) clôt la pause. Les pauses sont **déduites** de sa durée de présence (journal, PDF du jour, Excel).
 - **Réglages** : envoi de la journée et du mois, sauvegarde, restauration, logos, espace conducteur.
 
+## 3 · v20. Nouveautés
+
+- **Nouveau nom : eQuality**, nouvelle icône (casque + coche). L'adresse de l'appli ne change pas.
+- **Accueil réservé au pointage.** Menu en haut à droite : Engins · GNR, ¼ h sécu, Déchets, Événements, Réglages. Un point rouge signale une action à faire. Chaque page se consulte librement ; le code responsable est demandé pour enregistrer ou modifier (valable 15 min, « Verrouiller maintenant » dans Réglages).
+- **Carburant GNR** (page Engins · GNR) : mise en service de la cuve (capacité, compteur du pistolet, jauge), pleins au compteur totalisateur avec compteur horaire, livraisons, relevé de jauge de fin de mois, alerte sous 20 %, sorties non enregistrées repérées. Onglet « Carburant GNR » et 2 tuiles dans le rapport mensuel.
+- **Benne 4 flux** : seul le tonnage total est obligatoire, le détail par matière est facultatif.
+- **Bac tout-venant 240 L retiré** des choix (les saisies existantes restent dans l'historique).
+
 ## 3 · v19. Nouveautés
 
 - **Suivi des engins** (espace conducteur) : « Arrivée d'un engin » → type, entreprise qui le gère, n° de parc, dates d'arrivée et de départ, date du dernier rapport de VGP (périodicité proposée : 6 mois pour le levage, 12 mois sinon, modifiable) et contrôle d'arrivée. Une case non cochée = « contrôle incomplet ». Alerte sur l'accueil un mois avant la VGP. Nouvel onglet « Engins » dans le rapport du mois.
