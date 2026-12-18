@@ -40,6 +40,12 @@ Alternative : GitHub Pages, ou un serveur web Ensio en HTTPS (demander au servic
 - Si la personne part en fin de journée sans être revenue, son départ définitif (avec signature) clôt la pause. Les pauses sont **déduites** de sa durée de présence (journal, PDF du jour, Excel).
 - **Réglages** : envoi de la journée et du mois, sauvegarde, restauration, logos, espace conducteur.
 
+## 3 · V2.1. Nouveautés
+
+- **Quart d'heure sécu et événement à une date passée** : date et heure modifiables (pas de date future). Pour un quart d'heure d'un jour passé, l'appli propose les personnes pointées ce jour-là, émargement par simple coche.
+- **Sociétés** : à la saisie, un nom déjà connu écrit autrement (majuscules, accents, SAS, SARL…) est remplacé par l'orthographe existante. Réglages → Sociétés → Gérer les sociétés (code) : doublons probables, fusion sous un seul nom partout (pointages, personnes et titres, ¼ h, événements, engins, GNR). Envoyer une sauvegarde avant : la fusion ne s'annule pas.
+- **Confirmations** (suppressions, fusion, restauration) affichées dans l'appli.
+
 ## 3 · v20. Nouveautés
 
 - **Nouveau nom : eQuality**, nouvelle icône (casque + coche). L'adresse de l'appli ne change pas.

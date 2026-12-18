@@ -1,6 +1,6 @@
 // Pointage chantier — fonctionnement hors ligne.
 // Change VERSION à chaque mise à jour de l'appli.
-const VERSION = "pointage-v20";
+const VERSION = "equality-v2.1";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {

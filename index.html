@@ -337,6 +337,14 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
 .eglnk{border:1px solid #BFE0EE;background:#fff;color:#0E86BB;font-weight:600;font-size:13px;border-radius:8px;padding:7px 10px;min-height:38px;cursor:pointer}
 #egPanCar{display:grid;gap:10px}#egPanCar[hidden]{display:none}
 @media (max-width:560px){.egact{grid-template-columns:1fr}}
+.trow.when label{flex:1 1 160px;display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.trow.when input{font:inherit;font-size:18px;color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:10px;min-height:48px}
+.socrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);font-size:16px;cursor:pointer;text-align:left;width:100%}
+.socrow[aria-pressed="true"]{border-color:#0E86BB;background:#E6F4FA}
+.socrow .box{width:24px;height:24px;border-radius:6px;border:2px solid #0E86BB;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.socrow[aria-pressed="true"] .box{background:#0E86BB}
+.socrow small{color:var(--muted);margin-left:auto;white-space:nowrap}
+.socdup{background:#FFF4E5;border:1px solid #F2C27A;border-radius:10px;padding:10px 12px;display:grid;gap:8px}
 .vgpline{font-size:14px;color:var(--ink);background:var(--bg);border-radius:10px;padding:10px 12px}
 .hbig.evt{background:linear-gradient(135deg,#E5307E,#8E1F74)}
 .ecats{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
@@ -532,6 +540,11 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
       <div class="fixrow"><button class="btn primary" id="rpSave" type="button">Enregistrer</button></div>
     </div>
     <div class="rsec">
+      <b>Sociétés</b>
+      <div class="s" style="color:var(--muted)">Regrouper les noms saisis de plusieurs façons (ENSIO / ENSIO SAS…).</div>
+      <div class="fixrow"><button class="btn primary" id="socOpen" type="button">Gérer les sociétés</button></div>
+    </div>
+    <div class="rsec">
       <b>Sauvegarde</b>
       <div class="s bkwarn" id="bkWarn" hidden></div>
       <div class="s" style="color:var(--muted)">À envoyer régulièrement : si la tablette est perdue ou cassée, c'est ce fichier qui permet de tout récupérer.</div>
@@ -566,7 +579,7 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
         <div class="fixrow"><label class="btn fbtn">Choisir une image<input type="file" accept="image/png,image/jpeg,image/webp" class="fileov" data-logo="client" aria-label="Logo client"></label><button class="btn danger" type="button" data-logodel="client">Retirer</button></div>
       </div>
     </div>
-    <div class="s" style="color:var(--muted);font-size:13px">Version de l'appli : <b>v20 · 14 décembre 2026</b></div>
+    <div class="s" style="color:var(--muted);font-size:13px">Version de l'appli : <b>V2.1 · 18 décembre 2026</b></div>
   </form>
 </dialog>
 
@@ -644,6 +657,7 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
   <form class="dlg scroll" id="formQh" method="dialog">
     <div class="dtitle in"><h3 id="tQh">Quart d'heure sécu</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
     <div class="stamp"><span class="big-t" id="qhTime">--:--</span><span class="small" id="qhDate"></span></div>
+    <div class="trow when"><label>Date<input type="date" id="qhD"></label><label>Heure<input type="time" id="qhH"></label></div>
     <div class="quick"><span class="ql">Thème</span><div class="qchips open" id="qhThemes"></div></div>
     <label class="f">Thème (texte libre)<input id="qhTheme" maxlength="80" placeholder="Ex. : consignation avant intervention"></label>
     <label class="f">Animateur<input id="qhAnim" maxlength="60" placeholder="Nom de l'animateur"></label>
@@ -703,6 +717,7 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
   <form class="dlg scroll" id="formEvt" method="dialog">
     <div class="dtitle out"><h3 id="tEvt">Déclarer un événement</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
     <div class="stamp"><span class="big-t" id="evtTime">--:--</span><span class="small" id="evtDate"></span></div>
+    <div class="trow when"><label>Date<input type="date" id="evtD"></label><label>Heure<input type="time" id="evtH"></label></div>
     <div class="ql">Catégorie</div>
     <div class="ecats" id="evtCats"></div>
     <div class="quick"><span class="ql">Société concernée</span><div class="qchips open" id="evtSocs"></div></div>
@@ -781,6 +796,27 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
     <div class="msg" id="opMsg"></div>
     <button class="go in" type="submit" id="opGo">Enregistrer</button>
     <div class="fixrow"><button class="btn danger" type="button" id="opDel" hidden>Supprimer</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgSoc" aria-labelledby="tSoc">
+  <form class="dlg scroll" id="formSoc" method="dialog">
+    <div class="dtitle neutral"><h3 id="tSoc">Sociétés</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="s" style="color:var(--muted)">Coche les noms qui désignent la même société, choisis le nom à garder, puis fusionne. Le nom est remplacé partout : pointages, personnes et titres, quarts d'heure, événements, engins et GNR.</div>
+    <div id="socDup"></div>
+    <div class="ql">Toutes les sociétés</div>
+    <div class="plist" id="socAll"></div>
+    <label class="f">Nom à garder<input id="socKeep" maxlength="60" autocomplete="off"></label>
+    <div class="msg" id="socMsg"></div>
+    <button class="go in" type="submit" id="socGo">Fusionner la sélection</button>
+  </form>
+</dialog>
+
+<dialog id="dlgOk" aria-labelledby="tOk">
+  <form class="dlg" method="dialog">
+    <div class="dtitle neutral"><h3 id="tOk">Confirmer</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div>
+    <div id="okTxt" style="font-size:17px;white-space:pre-line"></div>
+    <div class="fixrow"><button class="btn danger" type="button" id="okYes">Oui</button><button class="btn" type="button" id="okNo">Annuler</button></div>
   </form>
 </dialog>
 
@@ -893,6 +929,37 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
   const norm = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
   const slug = s => norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "x";
   const personKey = (n,p,s) => `${slug(n)}.${slug(p)}.${slug(s)}`.slice(0,190);
+  // Date + heure saisies → horodatage ; null si incomplet ou dans le futur
+  function whenFrom(dId, hId) {
+    const d = $(dId).value, h = $(hId).value; if (!d || !h) return null;
+    const [hh, mm] = h.split(":").map(Number), w = fromKey(d); w.setHours(hh, mm, 0, 0);
+    return w.getTime() > Date.now() + 60000 ? null : w.getTime();
+  }
+  const setWhen = (dId, hId, ts) => { const w = new Date(ts); $(dId).value = dayKey(w); $(hId).value = hhmm(ts); $(dId).max = dayKey(new Date()); };
+  // Sociétés : même nom quels que soient majuscules, accents, ponctuation ou forme juridique
+  const LEGAL = new Set(["SAS", "SASU", "SARL", "SA", "EURL", "SNC", "SCOP", "SCI", "SELARL", "GIE"]);
+  const socKey = v => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim()
+    .split(" ").filter(w => w && !LEGAL.has(w)).join("");
+  function knownSocs() {   // nom → nombre d'usages
+    const c = {}; const add = v => { if (v) c[v] = (c[v] || 0) + 1; };
+    (S.people || []).forEach(p => add(p.societe)); (S.todayRows || []).forEach(r => add(r.societe));
+    (S.evts || []).forEach(e => add(e.societe)); (S.engins || []).forEach(e => add(e.scope));
+    return c;
+  }
+  function canonSoc(v) {   // reprend l'orthographe déjà connue la plus utilisée
+    const up = String(v || "").trim().toUpperCase().replace(/\s+/g, " "), k = socKey(up); if (!k) return up;
+    const c = knownSocs(), same = Object.keys(c).filter(n => socKey(n) === k).sort((a, b) => c[b] - c[a]);
+    return same[0] || up;
+  }
+  // Confirmation dans l'appli : renvoie true si « Oui »
+  function askOk(text, yes = "Oui") {
+    return new Promise(res => {
+      const d = $("dlgOk"); let done = false; const end = v => { if (done) return; done = true; d.close(); res(v); };
+      $("okTxt").textContent = text; $("okYes").textContent = yes;
+      $("okYes").onclick = () => end(true); $("okNo").onclick = () => end(false); d.onclose = () => end(false);
+      d.showModal();
+    });
+  }
   const capFirst = s => s.trim().toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (m,a,b) => a + b.toUpperCase());
   function el(tag, attrs = {}, ...kids) {
     const e = document.createElement(tag);
@@ -1272,7 +1339,7 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
     if (al.bad.length) box.classList.remove("ok");
   }
   $("titOpen").addEventListener("click", () => {
-    const nom = $("fNom").value.trim().toUpperCase(), prenom = capFirst($("fPrenom").value), soc = $("fSoc").value.trim().toUpperCase();
+    const nom = $("fNom").value.trim().toUpperCase(), prenom = capFirst($("fPrenom").value), soc = canonSoc($("fSoc").value);
     const pp = S.byId[personKey(nom, prenom, soc)];
     openTitres(`${nom} ${prenom} · ${soc}`, inTit || pp, async res => { inTit = res; refreshAcc(); });
   });
@@ -1280,10 +1347,15 @@ dialog{border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:
   $("cardTog").addEventListener("click", () => { inCard = !inCard; refreshAcc(); });
   padIn.onChange = checkIn;
   ["fNom","fPrenom","fSoc"].forEach(id => $(id).addEventListener("input", () => { if (id === "fNom") fillQuick($("fNom").value); checkIn(); }));
+  [["fSoc", checkIn], ["evtSoc"], ["engScope"]].forEach(([id, after]) => $(id).addEventListener("change", () => {
+    const v = $(id).value.trim(); if (!v) return; const c = canonSoc(v);
+    if (c !== v.toUpperCase()) toast(`Société déjà connue : « ${c} » utilisé.`);
+    $(id).value = c; if (after) after();
+  }));
   $("inFixBtn").addEventListener("click", () => { $("inFix").hidden = !$("inFix").hidden; });
   $("formIn").addEventListener("submit", async e => {
     e.preventDefault(); if ($("goIn").disabled) return;
-    const nom = $("fNom").value.trim().toUpperCase(), prenom = capFirst($("fPrenom").value), societe = $("fSoc").value.trim().toUpperCase();
+    const nom = $("fNom").value.trim().toUpperCase(), prenom = capFirst($("fPrenom").value), societe = canonSoc($("fSoc").value);
     let when = new Date();
     if (!$("inFix").hidden && $("inFixDate").value && $("inFixTime").value) {
       const [h,m] = $("inFixTime").value.split(":").map(Number); when = fromKey($("inFixDate").value); when.setHours(h,m,0,0);
@@ -2379,7 +2451,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     if (!obj || obj.app !== "pointage-chantier" || !obj.docs) { toast("Ce fichier n'est pas une sauvegarde du pointage."); return; }
     const n = Object.keys(obj.docs).filter(k => k.startsWith("pointages/")).length;
     const when = obj.exportedAt ? new Date(obj.exportedAt).toLocaleString("fr-FR") : "date inconnue";
-    if (!confirm(`Restaurer la sauvegarde du ${when} (${n} pointages) ?\n\nTout ce qui est actuellement sur cette tablette sera remplacé.`)) return;
+    if (!await askOk(`Restaurer la sauvegarde du ${when} (${n} pointages) ?\n\nTout ce qui est actuellement sur cette tablette sera remplacé.`)) return;
     try { await LocalDB.restore(obj.docs); location.reload(); }
     catch (err) { toast(writeError(err)); }
   });
@@ -2841,17 +2913,35 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     const presents = onSite.filter(r => !seen.has(r.personKey) && seen.add(r.personKey)).map(r => ({ k: r.personKey, nom: r.nom, prenom: r.prenom, societe: r.societe }))
       .sort((a, b) => a.societe.localeCompare(b.societe) || a.nom.localeCompare(b.nom));
     qh = { ts: now, presents, part: {}, mode: "sig" };
-    $("qhTime").textContent = hhmm(now); $("qhDate").textContent = longDate(new Date(now));
+    $("qhTime").textContent = hhmm(now); $("qhDate").textContent = longDate(new Date(now)); setWhen("qhD", "qhH", now);
     $("qhTheme").value = ""; $("qhAnim").value = ""; $("qhMsg").textContent = "";
     $("qhThemes").querySelectorAll(".qchip").forEach(b => b.setAttribute("aria-pressed", "false"));
     paintQhPeople();
     $("dlgQh").showModal(); padQh.size(); padQh.clear();
   }
+  async function qhWhenChanged() {
+    const ts = whenFrom("qhD", "qhH");
+    if (ts == null) { $("qhMsg").textContent = "Date ou heure invalide (pas de date future)."; return; }
+    $("qhMsg").textContent = "";
+    const k = dayKey(new Date(ts)), past = k !== S.today;
+    qh.ts = ts; $("qhTime").textContent = hhmm(ts); $("qhDate").textContent = longDate(new Date(ts));
+    if (past !== (qh.mode === "tap") || (past && qh.day !== k)) {
+      let rows = S.todayRows;
+      if (past) rows = (await S.db.collection("pointages").where("date", "==", k).get()).docs.map(d => d.data());
+      const seen = new Set();
+      qh.presents = rows.filter(r => (past || (!r.td && !openSortie(r))) && !seen.has(r.personKey) && seen.add(r.personKey))
+        .map(r => ({ k: r.personKey, nom: r.nom, prenom: r.prenom, societe: r.societe }))
+        .sort((a, b) => a.societe.localeCompare(b.societe) || a.nom.localeCompare(b.nom));
+      qh.part = {}; qh.mode = past ? "tap" : "sig"; qh.day = k;
+    }
+    paintQhPeople();
+  }
+  ["qhD", "qhH"].forEach(id => $(id).addEventListener("change", qhWhenChanged));
   function paintQhPeople() {
     const n = Object.keys(qh.part).length;
     $("qhPeopleLbl").textContent = qh.presents.length
-      ? `Présents sur site : ${qh.presents.length} · émargés : ${n} — ${qh.mode === "tap" ? "touche chaque participant" : "touche un nom pour le faire signer"}`
-      : "Personne n'est pointé sur site en ce moment.";
+      ? `${qh.mode === "tap" ? "Pointés ce jour-là" : "Présents sur site"} : ${qh.presents.length} · émargés : ${n} — ${qh.mode === "tap" ? "touche chaque participant" : "touche un nom pour le faire signer"}`
+      : qh.mode === "tap" ? "Personne n'était pointé ce jour-là." : "Personne n'est pointé sur site en ce moment.";
     $("qhPeople").replaceChildren(...qh.presents.map(p => {
       const got = qh.part[p.k];
       return el("button", { class: "tog", type: "button", "aria-pressed": String(!!got), onclick: () => {
@@ -2879,8 +2969,8 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     if (!theme) { $("qhMsg").textContent = "Choisis ou écris un thème."; return; }
     if (!anim) { $("qhMsg").textContent = "Indique le nom de l'animateur."; return; }
     if (!Object.keys(qh.part).length) { $("qhMsg").textContent = "Aucun participant émargé."; return; }
-    if (!padQh.signed) { $("qhMsg").textContent = "Signature de l'animateur manquante."; return; }
-    await S.db.collection("qhs").add({ date: dayKey(new Date(qh.ts)), ts: qh.ts, theme, anim, sigAnim: padQh.image(), mode: qh.mode, presents: qh.presents, part: qh.part });
+    if (qh.mode === "sig" && !padQh.signed) { $("qhMsg").textContent = "Signature de l'animateur manquante."; return; }
+    await S.db.collection("qhs").add({ date: dayKey(new Date(qh.ts)), ts: qh.ts, theme, anim, sigAnim: padQh.signed ? padQh.image() : null, mode: qh.mode, presents: qh.presents, part: qh.part });
     $("dlgQh").close(); paintHse();
     toast(`Quart d'heure enregistré : ${Object.keys(qh.part).length} participant(s) sur ${qh.presents.length}.`);
   });
@@ -3091,7 +3181,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
   $("hNewEng").addEventListener("click", () => openEng(null));
   $("formEng").addEventListener("submit", async e => {
     e.preventDefault();
-    const nom = $("engNom").value.trim(), scope = $("engScope").value.trim().toUpperCase(), arr = $("engArr").value, dep = $("engDep").value || null, vgp = $("engVgp").value;
+    const nom = $("engNom").value.trim(), scope = canonSoc($("engScope").value), arr = $("engArr").value, dep = $("engDep").value || null, vgp = $("engVgp").value;
     const err = m => { $("engMsg").textContent = m; };
     if (!nom) return err("Indique l'engin (ex. : nacelle ciseaux 12 m).");
     if (!eng.type) return err("Choisis le type d'engin.");
@@ -3107,7 +3197,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     toast(miss.length ? `Engin enregistré · contrôle incomplet : ${miss.join(", ").toLowerCase()}` : "Engin enregistré, contrôle d'arrivée complet.");
   });
   $("engOut").addEventListener("click", async () => { await S.db.doc("engins/" + eng.id).update({ dep: S.today }); $("dlgEng").close(); paintHse(); toast("Départ de l'engin enregistré."); });
-  $("engDel").addEventListener("click", async () => { if (!confirm("Supprimer cet engin ?")) return; await S.db.doc("engins/" + eng.id).delete(); $("dlgEng").close(); paintHse(); toast("Engin supprimé."); });
+  $("engDel").addEventListener("click", async () => { if (!await askOk("Supprimer cet engin ?")) return; await S.db.doc("engins/" + eng.id).delete(); $("dlgEng").close(); paintHse(); toast("Engin supprimé."); });
   function paintEngins() {
     const on = S.engins.filter(e => engOnSite(e)).sort((a, b) => a.nom.localeCompare(b.nom));
     $("hEngList").replaceChildren(...(on.length ? on.map(e => {
@@ -3218,7 +3308,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     $("dlgGnr").close(); paintHse();
     toast(`${fL(data.litres)} de GNR enregistrés pour ${data.engNom}.`);
   });
-  $("gnrDel").addEventListener("click", async () => { if (!confirm("Supprimer ce plein ?")) return; await S.db.doc("gnr/" + gnr.id).delete(); $("dlgGnr").close(); paintHse(); toast("Plein supprimé."); });
+  $("gnrDel").addEventListener("click", async () => { if (!await askOk("Supprimer ce plein ?")) return; await S.db.doc("gnr/" + gnr.id).delete(); $("dlgGnr").close(); paintHse(); toast("Plein supprimé."); });
 
   // ---- Réglages de la cuve (mise en service, capacité)
   $("hCuveSet").addEventListener("click", () => {
@@ -3280,7 +3370,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     if (op.id) await S.db.doc("cuveOps/" + op.id).set(data); else await S.db.collection("cuveOps").add(data);
     $("dlgOp").close(); paintHse(); toast(liv ? `Livraison de ${fL(data.litres)} enregistrée.` : "Relevé de jauge enregistré.");
   });
-  $("opDel").addEventListener("click", async () => { if (!confirm("Supprimer cette ligne ?")) return; await S.db.doc("cuveOps/" + op.id).delete(); $("dlgOp").close(); paintHse(); toast("Supprimé."); });
+  $("opDel").addEventListener("click", async () => { if (!await askOk("Supprimer cette ligne ?")) return; await S.db.doc("cuveOps/" + op.id).delete(); $("dlgOp").close(); paintHse(); toast("Supprimé."); });
 
   // ---- Section « Cuve GNR » de l'espace conducteur
   function jaugeDue() {   // relevé de fin de mois : les 3 derniers jours du mois
@@ -3332,6 +3422,60 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
       lastJ: ops.filter(o => o.kind === "jauge").pop() || null };
   }
 
+  // ---------- Sociétés : fusion des doublons
+  let socSel = new Set(), socCount = {};
+  async function openSoc() {
+    const rows = (await S.db.collection("pointages").get()).docs.map(d => d.data());
+    socCount = {}; const add = v => { if (v) socCount[v] = (socCount[v] || 0) + 1; };
+    rows.forEach(r => add(r.societe)); S.people.forEach(p => { if (!(p.societe in socCount)) socCount[p.societe] = 0; });
+    S.evts.forEach(e => add(e.societe)); S.engins.forEach(e => add(e.scope));
+    socSel = new Set(); $("socKeep").value = ""; $("socMsg").textContent = ""; paintSoc(); $("dlgSoc").showModal();
+  }
+  function paintSoc() {
+    const names = Object.keys(socCount).sort((a, b) => a.localeCompare(b));
+    const groups = {}; names.forEach(n => (groups[socKey(n)] = groups[socKey(n)] || []).push(n));
+    const dups = Object.values(groups).filter(g => g.length > 1);
+    $("socDup").replaceChildren(...(dups.length ? [el("div", { class: "socdup" }, el("b", { text: "Doublons probables" }),
+      ...dups.map(g => el("button", { class: "btn", type: "button", text: g.join("  ·  ") + "  → sélectionner",
+        onclick: () => { socSel = new Set(g); $("socKeep").value = g.slice().sort((a, b) => socCount[b] - socCount[a])[0]; paintSoc(); } })))] : []));
+    $("socAll").replaceChildren(...names.map(n => el("button", { class: "socrow", type: "button", "aria-pressed": String(socSel.has(n)),
+      onclick: () => { socSel.has(n) ? socSel.delete(n) : socSel.add(n); if (!$("socKeep").value || !socSel.has($("socKeep").value)) $("socKeep").value = [...socSel].sort((a, b) => socCount[b] - socCount[a])[0] || ""; paintSoc(); } },
+      el("span", { class: "box", text: "✓" }), el("span", { text: n }), el("small", { text: `${socCount[n]} saisie(s)` }))));
+    $("socGo").disabled = socSel.size < 2;
+  }
+  $("socOpen").addEventListener("click", () => askCode(openSoc));
+  $("formSoc").addEventListener("submit", async e => {
+    e.preventDefault();
+    const keep = $("socKeep").value.trim().toUpperCase().replace(/\s+/g, " ");
+    if (socSel.size < 2) { $("socMsg").textContent = "Coche au moins deux noms."; return; }
+    if (!keep) { $("socMsg").textContent = "Indique le nom à garder."; return; }
+    const olds = new Set([...socSel].filter(n => n !== keep));
+    if (!olds.size) { $("socMsg").textContent = "Rien à fusionner."; return; }
+    if (!await askOk(`Remplacer partout ${[...olds].join(", ")} par « ${keep} » ? Cette fusion ne peut pas être annulée.`, "Fusionner")) return;
+    $("socGo").disabled = true; $("socMsg").textContent = "Fusion en cours…";
+    const db = S.db, nk = (n, p) => personKey(n, p, keep), keyMap = {};
+    // personnes (la clé contient la société) : on regroupe les fiches et leurs titres
+    for (const pp of S.people.filter(x => olds.has(x.societe))) {
+      const k2 = nk(pp.nom, pp.prenom); keyMap[pp.id] = k2;
+      const ex = (await db.doc("personnes/" + k2).get()); const cur = ex.exists ? ex.data() : null;
+      const merged = { ...pp, ...(cur || {}), societe: keep };
+      if (cur) { for (const f of ["accueil", "carte"]) merged[f] = Math.min(...[cur[f], pp[f]].filter(Boolean)) || null;
+        merged.lastSeen = Math.max(cur.lastSeen || 0, pp.lastSeen || 0); if (!cur.titresMaj && pp.titresMaj) Object.assign(merged, Object.fromEntries(Object.entries(pp).filter(([k]) => /^(titres|caces|hab|aipr|aut)/i.test(k)))); }
+      delete merged.id; await db.doc("personnes/" + k2).set(merged); await db.doc("personnes/" + pp.id).delete();
+    }
+    for (const d of (await db.collection("pointages").get()).docs) { const r = d.data(); if (olds.has(r.societe)) await db.doc("pointages/" + d.id).update({ societe: keep, personKey: keyMap[r.personKey] || nk(r.nom, r.prenom) }); }
+    for (const d of (await db.collection("evts").get()).docs) if (olds.has(d.data().societe)) await db.doc("evts/" + d.id).update({ societe: keep });
+    for (const d of (await db.collection("engins").get()).docs) if (olds.has(d.data().scope)) await db.doc("engins/" + d.id).update({ scope: keep });
+    for (const d of (await db.collection("gnr").get()).docs) if (olds.has(d.data().scope)) await db.doc("gnr/" + d.id).update({ scope: keep });
+    for (const d of (await db.collection("qhs").get()).docs) {
+      const q = d.data(); if (!q.presents.some(x => olds.has(x.societe))) continue;
+      const part = {}, presents = q.presents.map(x => { if (!olds.has(x.societe)) return x; const k2 = keyMap[x.k] || nk(x.nom, x.prenom); if (q.part[x.k]) part[k2] = q.part[x.k]; return { ...x, k: k2, societe: keep }; });
+      Object.entries(q.part).forEach(([k, v]) => { if (!(k in part) && !Object.prototype.hasOwnProperty.call(keyMap, k)) part[k] = v; });
+      await db.doc("qhs/" + d.id).update({ presents, part });
+    }
+    $("dlgSoc").close(); toast(`Sociétés fusionnées sous « ${keep} ».`);
+  });
+
   // ---------- Navigation : icônes en haut à droite
   function paintDots() {
     const engBad = S.engins.some(e => engOnSite(e) && vgpState(e) === "exp");
@@ -3380,7 +3524,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     const now = ex ? ex.ts : Date.now();
     evt = ex ? { ...ex } : { ts: now, cat: null };
     $("tEvt").textContent = ex ? "Événement du " + shortD(ex.date) : "Déclarer un événement";
-    $("evtTime").textContent = hhmm(now); $("evtDate").textContent = longDate(new Date(now));
+    $("evtTime").textContent = hhmm(now); $("evtDate").textContent = longDate(new Date(now)); setWhen("evtD", "evtH", now);
     $("evtCats").querySelectorAll(".ecat").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === evt.cat)));
     $("evtJBox").hidden = evt.cat !== "aaa";
     $("evtSoc").value = ex ? ex.societe : ""; $("evtDesc").value = ex ? ex.desc : ""; $("evtJ").value = ex && ex.jours != null ? ex.jours : "";
@@ -3392,7 +3536,10 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
   $("hNewEvt").addEventListener("click", () => openEvt(null));
   $("formEvt").addEventListener("submit", async e => {
     e.preventDefault();
-    const societe = $("evtSoc").value.trim().toUpperCase(), desc = $("evtDesc").value.trim(), jt = $("evtJ").value.trim();
+    const societe = canonSoc($("evtSoc").value), desc = $("evtDesc").value.trim(), jt = $("evtJ").value.trim();
+    const wts = whenFrom("evtD", "evtH");
+    if (wts == null) { $("evtMsg").textContent = "Date ou heure invalide (pas de date future)."; return; }
+    evt.ts = wts;
     if (!evt.cat) { $("evtMsg").textContent = "Choisis la catégorie."; return; }
     if (!societe) { $("evtMsg").textContent = "Indique la société concernée."; return; }
     if (!desc) { $("evtMsg").textContent = "Décris l'événement en une ligne."; return; }
@@ -3403,7 +3550,7 @@ ${drawing ? `<drawing r:id="rId1"/>` : ""}
     $("dlgEvt").close(); paintHse();
     toast(evt.cat === "aaa" && jours == null ? "Événement enregistré. Pense à compléter les jours d'arrêt." : "Événement enregistré.");
   });
-  $("evtDel").addEventListener("click", async () => { if (!evt.id || !confirm("Supprimer cet événement ?")) return; await S.db.doc("evts/" + evt.id).delete(); $("dlgEvt").close(); paintHse(); toast("Événement supprimé."); });
+  $("evtDel").addEventListener("click", async () => { if (!evt.id || !await askOk("Supprimer cet événement ?")) return; await S.db.doc("evts/" + evt.id).delete(); $("dlgEvt").close(); paintHse(); toast("Événement supprimé."); });
   // Jours sans accident avec arrêt, à une date donnée
   function joursSansAT(refKey) {
     const last = S.evts.filter(e => e.cat === "aaa" && e.date <= refKey).map(e => e.date).sort().pop();
